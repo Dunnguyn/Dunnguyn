@@ -35,7 +35,11 @@ def main() -> int:
     try:
         data = fetch_github_data(username)
     except Exception as exc:
-        print(f"[WARN] Failed to fetch live GitHub data: {exc}", file=sys.stderr)
+        print(f"[WARN] Failed to fetch live GitHub data; keeping last-known-good assets: {exc}", file=sys.stderr)
+        return 1
+
+    if not data.get("weeks"):
+        print("[WARN] Contribution calendar is empty; keeping last-known-good assets.", file=sys.stderr)
         return 1
 
     outputs = {

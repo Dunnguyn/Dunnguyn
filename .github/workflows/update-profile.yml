@@ -25,10 +25,10 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
@@ -39,12 +39,12 @@ jobs:
         run: python scripts/generate_assets.py
 
       - name: Generate Contribution Snake (Light & Dark)
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: Dunnguyn
           outputs: |
-            assets/generated/snake-light.svg?palette=github-light&color_snake=B9AAFA&color_dots=EFEAF9,D6CCFC,B9AAFA,76EACD,F0B9D5
-            assets/generated/snake-dark.svg?palette=github-dark&color_snake=76EACD&color_dots=252C4D,564B8A,8C7AE6,76EACD,F0B9D5
+            assets/generated/snake-light.svg?palette=github-light&color_snake=%23B9AAFA&color_dots=%23EFEAF9,%23D6CCFC,%23B9AAFA,%2376EACD,%23F0B9D5
+            assets/generated/snake-dark.svg?palette=github-dark&color_snake=%2376EACD&color_dots=%23252C4D,%23564B8A,%238C7AE6,%2376EACD,%23F0B9D5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

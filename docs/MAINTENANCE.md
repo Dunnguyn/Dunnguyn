@@ -23,5 +23,5 @@ python -m unittest discover -s tests -v
 
 ## Automated Workflows
 
-- **Validate Profile** (`.github/workflows/validate-profile.yml`): Runs on pushes and pull requests to validate README asset paths, SVG XML syntax, Python syntax, unit tests, and basic secret scanning.
-- **Update Profile Assets** (`.github/workflows/update-profile.yml`): Runs daily at `00:00 UTC` (`07:00 GMT+7`) and via manual `workflow_dispatch`. Updates stats, 3D Contribution Garden, and the Contribution Snake (`Platane/snk`), committing only when files actually change.
+- **Validate Profile** (`.github/workflows/validate-profile.yml`): Runs on pushes and pull requests to validate README asset paths, SVG XML syntax, Contribution Snake CSS hex colors, SHA-pinned Actions, Python syntax, unit tests, and basic secret scanning.
+- **Update Profile Assets** (`.github/workflows/update-profile.yml`): Runs daily at `00:00 UTC` (`07:00 GMT+7`) and via manual `workflow_dispatch`. Uses paginated GitHub GraphQL/REST queries, preserves last-known-good SVGs on API/parse failure, and generates the Contribution Snake (`Platane/snk`) with URL-encoded `%23` hex colors, committing only when files actually change.

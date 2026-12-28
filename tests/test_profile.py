@@ -1,4 +1,4 @@
-"""Automated validation and unit tests for Dunnguyn GitHub Profile."""
+"""Automated validation, regression, and unit tests for Dunnguyn GitHub Profile."""
 
 from __future__ import annotations
 
@@ -7,12 +7,13 @@ import re
 import sys
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from fetch_github_data import compute_streaks
+from fetch_github_data import _parse_public_calendar_html, compute_streaks
 from generate_contribution_3d import render_3d_calendar_svg
 from generate_stats import render_stats_svg
 
@@ -33,6 +34,40 @@ class TestProfileAssetsAndConfig(unittest.TestCase):
                 content = svg_path.read_text(encoding="utf-8")
                 root = ET.fromstring(content)
                 self.assertTrue(root.tag.endswith("svg"))
+
+    def test_snake_svg_css_colors_have_hash_prefix(self) -> None:
+        """Regression test: Platane/snk CSS custom properties must use valid #hex colors."""
+        color_var_pat = re.compile(r"(--(?:cs|ce|c[0-4]))\s*:\s*([^;}\s]+)")
+        valid_hex_pat = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+        for name in ("snake-light.svg", "snake-dark.svg"):
+            path = ROOT / "assets" / "generated" / name
+            content = path.read_text(encoding="utf-8")
+            matches = color_var_pat.findall(content)
+            self.assertGreater(len(matches), 0, f"Expected CSS color variables in {name}")
+            for var_name, val in matches:
+                with self.subTest(file=name, var=var_name, val=val):
+                    self.assertRegex(
+                        val,
+                        valid_hex_pat,
+                        f"Invalid CSS color '{val}' for {var_name} in {name} (missing #?)",
+                    )
+
+    def test_workflows_pin_actions_and_encode_snake_colors(self) -> None:
+        sha_pat = re.compile(r"uses:\s+[^@\s]+@([0-9a-f]{40})\b")
+        uses_pat = re.compile(r"uses:\s+([^\s]+)")
+        for wf_name in ("validate-profile.yml", "update-profile.yml"):
+            wf_text = (ROOT / ".github" / "workflows" / wf_name).read_text(encoding="utf-8")
+            uses_refs = uses_pat.findall(wf_text)
+            self.assertGreater(len(uses_refs), 0)
+            for ref in uses_refs:
+                with self.subTest(workflow=wf_name, action=ref):
+                    self.assertIsNotNone(
+                        sha_pat.search(f"uses: {ref}"),
+                        f"Action '{ref}' in {wf_name} should be pinned to a 40-char commit SHA",
+                    )
+        update_wf = (ROOT / ".github" / "workflows" / "update-profile.yml").read_text(encoding="utf-8")
+        self.assertIn("color_snake=%23", update_wf)
+        self.assertIn("color_dots=%23", update_wf)
 
     def test_readme_internal_asset_paths_exist(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -63,17 +98,36 @@ class TestProfileAssetsAndConfig(unittest.TestCase):
                 )
 
 
-class TestGenerators(unittest.TestCase):
-    def test_compute_streaks(self) -> None:
+class TestGeneratorsAndDataReliability(unittest.TestCase):
+    def test_compute_streaks_handles_missing_dates(self) -> None:
         days = [
             {"date": "2026-01-01", "count": 2, "level": 1},
-            {"date": "2026-01-02", "count": 3, "level": 2},
-            {"date": "2026-01-03", "count": 0, "level": 0},
-            {"date": "2026-01-04", "count": 5, "level": 3},
+            # 2026-01-02 intentionally missing -> must break streak
+            {"date": "2026-01-03", "count": 5, "level": 3},
+            {"date": "2026-01-04", "count": 3, "level": 2},
         ]
-        active, _current, longest = compute_streaks(days)
+        active, current, longest = compute_streaks(days, reference_date=date(2026, 1, 5))
         self.assertEqual(active, 3)
         self.assertEqual(longest, 2)
+        self.assertEqual(current, 2)
+
+    def test_compute_streaks_empty(self) -> None:
+        self.assertEqual(compute_streaks([]), (0, 0, 0))
+
+    def test_parse_public_calendar_raises_on_unparseable_html(self) -> None:
+        with self.assertRaises(RuntimeError):
+            _parse_public_calendar_html("<html><body>No calendar here</body></html>")
+
+    def test_parse_public_calendar_marks_estimated_without_tooltips(self) -> None:
+        html = (
+            "12 contributions in the last year "
+            '<td data-date="2026-01-01" data-level="2"></td>'
+            '<td data-date="2026-01-02" data-level="0"></td>'
+        )
+        total, weeks, estimated = _parse_public_calendar_html(html)
+        self.assertEqual(total, 12)
+        self.assertEqual(len(weeks), 1)
+        self.assertTrue(estimated)
 
     def test_render_stats_and_3d_svgs(self) -> None:
         sample = {
