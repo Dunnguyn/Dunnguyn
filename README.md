@@ -91,20 +91,13 @@ LLM Applications · AI Agents · RAG & Context Engineering · AI Evaluation · G
   <img alt="Contribution Snake Animation for Dunnguyn" src="./assets/generated/snake-light.svg" width="100%" />
 </picture>
 
-<br />
-
-<details>
-<summary>View 3D Contribution Calendar</summary>
-
-<br />
+<br /><br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contribution-3d-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/contribution-3d-light.svg" />
   <img alt="3D Contribution Calendar for Dunnguyn" src="./assets/generated/contribution-3d-light.svg" width="100%" />
 </picture>
-
-</details>
 
 ---
 

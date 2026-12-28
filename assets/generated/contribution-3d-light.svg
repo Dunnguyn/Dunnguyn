@@ -12,6 +12,9 @@
   <rect x="770" y="27" width="14" height="10" rx="2" fill="#5C5663"/>
   <text x="802" y="36" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">More</text>
 
+  <!-- Isometric Plinth Base -->
+  <polygon points="292,98 632,276 544,322 204,144" fill="#DBD5CC" opacity="0.28"/>
+
   <!-- Isometric Voxels -->
   <polygon points="290.0,91.0 300.0,96.5 300.0,99.5 290.0,94.0" fill="#E5E0D8"/><polygon points="300.0,96.5 310.0,91.0 310.0,94.0 300.0,99.5" fill="#DBD5CC"/><polygon points="300.0,85.5 310.0,91.0 300.0,96.5 290.0,91.0" fill="#EFECE6"/>
   <polygon points="277.3,97.9 287.3,103.4 287.3,106.4 277.3,100.9" fill="#E5E0D8"/><polygon points="287.3,103.4 297.3,97.9 297.3,100.9 287.3,106.4" fill="#DBD5CC"/><polygon points="287.3,92.4 297.3,97.9 287.3,103.4 277.3,97.9" fill="#EFECE6"/>
@@ -192,5 +195,5 @@
   <polygon points="594.8,263.4 604.8,268.9 604.8,278.9 594.8,273.4" fill="#CFC7DD"/><polygon points="604.8,268.9 614.8,263.4 614.8,273.4 604.8,278.9" fill="#C2B8D3"/><polygon points="604.8,257.9 614.8,263.4 604.8,268.9 594.8,263.4" fill="#DDD7E7"/>
 
   <!-- Footer -->
-  <text x="32" y="292" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">314 contributions in the last 365 days · Updated 2026-12-28 09:08 UTC</text>
+  <text x="32" y="292" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">314 contributions in the last 365 days · Updated 2026-12-28 09:11 UTC</text>
 </svg>
