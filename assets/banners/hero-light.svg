@@ -93,8 +93,9 @@
   <text x="72" y="234" font-family="'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" font-weight="400" fill="#72638E">Turning curiosity into meaningful technology · IT Business Analysis &amp; Human-Centered AI</text>
 
   <!-- Mochi the Tech Bunny Mascot (Original Illustration) -->
-  <g class="float-slow" transform="translate(888, 66)" filter="url(#soft-shadow)">
-    <!-- Soft halo card -->
+  <g transform="translate(888, 66)" filter="url(#soft-shadow)">
+    <g class="float-slow">
+      <!-- Soft halo card -->
     <circle cx="84" cy="100" r="80" fill="#FFFFFF" fill-opacity="0.72" stroke="#E5DCFA" stroke-width="1.5"/>
 
     <!-- Ears -->
@@ -134,5 +135,6 @@
     <!-- Paws -->
     <ellipse cx="56" cy="144" rx="7" ry="5" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="1.6"/>
     <ellipse cx="112" cy="144" rx="7" ry="5" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="1.6"/>
+    </g>
   </g>
 </svg>

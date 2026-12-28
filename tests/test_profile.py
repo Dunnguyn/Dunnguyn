@@ -35,6 +35,38 @@ class TestProfileAssetsAndConfig(unittest.TestCase):
                 root = ET.fromstring(content)
                 self.assertTrue(root.tag.endswith("svg"))
 
+    def test_no_svg_transform_overridden_by_css_animation(self) -> None:
+        """Regression test (UI-001): SVG elements with static transform must not use CSS transform animations."""
+        keyframe_block_pat = re.compile(r"@keyframes\s+([\w-]+)\s*\{(.*?)\}\s*(?=\.|@|$)", re.S)
+        class_anim_pat = re.compile(r"\.([\w-]+)\s*\{[^}]*animation\s*:\s*([\w-]+)")
+        for svg_path in (ROOT / "assets").rglob("*.svg"):
+            content = svg_path.read_text(encoding="utf-8")
+            root = ET.fromstring(content)
+            styles = "\n".join(el.text or "" for el in root.iter() if el.tag.endswith("style"))
+            if not styles:
+                continue
+            transform_keyframes = {
+                name
+                for name, body in keyframe_block_pat.findall(styles)
+                if "transform" in body
+            }
+            if not transform_keyframes:
+                continue
+            animated_classes = {
+                cls
+                for cls, kf in class_anim_pat.findall(styles)
+                if kf in transform_keyframes
+            }
+            for el in root.iter():
+                if "transform" in el.attrib and "class" in el.attrib:
+                    el_classes = set(el.attrib["class"].split())
+                    overlap = el_classes & animated_classes
+                    with self.subTest(svg=str(svg_path.relative_to(ROOT)), tag=el.tag):
+                        self.assertFalse(
+                            overlap,
+                            f"Element in {svg_path.name} combines SVG transform with CSS transform animation class(es): {overlap}",
+                        )
+
     def test_snake_svg_css_colors_have_hash_prefix(self) -> None:
         """Regression test: Platane/snk CSS custom properties must use valid #hex colors."""
         color_var_pat = re.compile(r"(--(?:cs|ce|c[0-4]))\s*:\s*([^;}\s]+)")
