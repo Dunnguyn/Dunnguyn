@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-labelledby="mochi-coding-title">
+  <title id="mochi-coding-title">Mochi Coding — pastel tech bunny with a laptop</title>
+  <circle cx="110" cy="116" r="88" fill="#E6F8F2" stroke="#B7EFE0" stroke-width="1.5"/>
+  <!-- Ears -->
+  <ellipse cx="86" cy="54" rx="13" ry="32" transform="rotate(-12 86 54)" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
+  <ellipse cx="86" cy="56" rx="6.5" ry="20" transform="rotate(-12 86 56)" fill="#F0B9D5" opacity="0.65"/>
+  <ellipse cx="134" cy="54" rx="13" ry="32" transform="rotate(12 134 54)" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
+  <ellipse cx="134" cy="56" rx="6.5" ry="20" transform="rotate(12 134 56)" fill="#F0B9D5" opacity="0.65"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="112" rx="45" ry="37" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
+  <!-- Focused eyes -->
+  <circle cx="94" cy="110" r="4.2" fill="#423850"/>
+  <circle cx="95.5" cy="108.5" r="1.4" fill="#FFFFFF"/>
+  <circle cx="126" cy="110" r="4.2" fill="#423850"/>
+  <circle cx="127.5" cy="108.5" r="1.4" fill="#FFFFFF"/>
+  <ellipse cx="82" cy="118" rx="5.5" ry="3.2" fill="#F0B9D5" opacity="0.7"/>
+  <ellipse cx="138" cy="118" rx="5.5" ry="3.2" fill="#F0B9D5" opacity="0.7"/>
+  <path d="M 105 121 Q 110 125 115 121" fill="none" stroke="#423850" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Laptop -->
+  <rect x="64" y="138" width="92" height="52" rx="10" fill="#B9AAFA" stroke="#423850" stroke-width="1.8"/>
+  <rect x="74" y="148" width="72" height="32" rx="5" fill="#171C32"/>
+  <line x1="82" y1="157" x2="108" y2="157" stroke="#76EACD" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="82" y1="164" x2="128" y2="164" stroke="#B9AAFA" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="82" y1="171" x2="116" y2="171" stroke="#F0B9D5" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Paws -->
+  <ellipse cx="70" cy="148" rx="8" ry="5.5" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="1.6"/>
+  <ellipse cx="150" cy="148" rx="8" ry="5.5" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="1.6"/>
+  <!-- Floating code brackets -->
+  <text x="38" y="88" font-family="'Segoe UI', monospace" font-size="16" font-weight="700" fill="#72638E">&lt;/&gt;</text>
+  <path d="M 176 74 L 178 80 L 184 82 L 178 84 L 176 90 L 174 84 L 168 82 L 174 80 Z" fill="#76EACD"/>
+</svg>

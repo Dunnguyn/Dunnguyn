@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 54" width="760" height="54" role="img" aria-labelledby="typing-dark-title">
+  <title id="typing-dark-title">Hi, I'm Katy Nguyễn! | Aspiring IT Business Analyst | Exploring AI Healthcare | Building Human-Centered AI Solutions | Future Forward Deployed Engineer | Connecting Business &amp; Technology</title>
+  <defs>
+    <style>
+      .line {
+        font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        fill: #F8FAFC;
+        opacity: 0;
+      }
+      .l1 { animation: cycle 18s infinite 0s; }
+      .l2 { animation: cycle 18s infinite 3s; }
+      .l3 { animation: cycle 18s infinite 6s; }
+      .l4 { animation: cycle 18s infinite 9s; }
+      .l5 { animation: cycle 18s infinite 12s; }
+      .l6 { animation: cycle 18s infinite 15s; }
+      .cursor { animation: blink 1s step-end infinite; }
+      @keyframes cycle {
+        0% { opacity: 0; transform: translateY(6px); }
+        3% { opacity: 1; transform: translateY(0px); }
+        14% { opacity: 1; transform: translateY(0px); }
+        17% { opacity: 0; transform: translateY(-6px); }
+        100% { opacity: 0; }
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .line { animation: none; opacity: 0; }
+        .l1 { opacity: 1; }
+        .cursor { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="758" height="52" rx="14" fill="#1D223D" stroke="#363F66" stroke-width="1.2"/>
+  <circle cx="28" cy="27" r="5" fill="#76EACD"/>
+  <text x="48" y="34" class="line l1">Hi, I'm Katy Nguyễn!</text>
+  <text x="48" y="34" class="line l2">Aspiring IT Business Analyst</text>
+  <text x="48" y="34" class="line l3">Exploring AI Healthcare</text>
+  <text x="48" y="34" class="line l4">Building Human-Centered AI Solutions</text>
+  <text x="48" y="34" class="line l5">Future Forward Deployed Engineer</text>
+  <text x="48" y="34" class="line l6">Connecting Business &amp; Technology</text>
+  <rect x="726" y="18" width="3" height="18" rx="1.5" fill="#B9AAFA" class="cursor"/>
+</svg>

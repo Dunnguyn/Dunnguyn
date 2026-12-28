@@ -1,0 +1,43 @@
+{
+  "profile": {
+    "full_name": "Nguyễn Thị Thùy Dung",
+    "english_name": "Katy Nguyễn",
+    "username": "Dunnguyn",
+    "university": "National Economics University (NEU), Vietnam",
+    "major": "Information Technology & Digital Transformation",
+    "status": "Final-year student",
+    "primary_direction": "IT Business Analyst",
+    "long_term_direction": "Forward Deployed Engineer in AI Healthcare",
+    "tagline_primary": "Bridging Business, Technology & Healthcare.",
+    "tagline_secondary": "Turning curiosity into meaningful technology.",
+    "closing_line": "Building with intention, one small commit at a time."
+  },
+  "design_tokens": {
+    "lavender_primary": "#B9AAFA",
+    "mint_secondary": "#76EACD",
+    "soft_rose": "#F0B9D5",
+    "midnight": "#171C32",
+    "pearl": "#F8FAFC",
+    "soft_lavender_bg": "#F5F0FF",
+    "soft_mint_bg": "#E6F8F2",
+    "primary_text": "#423850",
+    "secondary_text": "#72638E"
+  },
+  "verified_public_repos": [
+    "K5-L3A-Day01-NguyenThiThuyDung-2A202603552-LLMFoundation",
+    "K5-L3A-DAY04-NguyenThiThuyDung-2A202603552-ReactLoopAgent",
+    "K5-L3A-DAY06-NguyenThiThuyDung-2A202603552-DataIngestion",
+    "K5-L3A-DAY07-NguyenThiThuyDung-2A202603552-RetrievalContext",
+    "K5-L3A-Day9-NguyenThiThuyDung-2A202603552-Evaluation-and-Failure-Analysis",
+    "K5-L3A-NguyenThiThuyDung-2A202603552-Guardrails-HITL-Responsible-AI",
+    "K5-L3A-DAY14-NguyenThiThuyDung-2A202603552-Deployment-Benchmark-Observability",
+    "K5-Track1-Day22-2A202603552-NguyenThiThuyDung-AI-Ethics-Safety-Responsible-AI-Law",
+    "K5-Track1-Day23-2A202603552-NguyenThiThuyDung-AI-Product-Roadmap",
+    "K5-Track1-Day24-2A202603552-NguyenThiThuyDung-AI-Product-Economics",
+    "K5-Track1-Day27-2A202603552-NguyenThiThuyDung-AI-Product-Growth",
+    "K5-Track1-Day28-2A202603552-NguyenThiThuyDung-Monetization-Pricing-GTM",
+    "Smart_Running_Checkpoint_IoT",
+    "Basic-Image-Processing-System",
+    "supermarket-management-dotnet"
+  ]
+}

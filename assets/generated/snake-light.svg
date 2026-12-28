@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 120" width="920" height="120" role="img" aria-labelledby="snake-light-title">
+  <title id="snake-light-title">Contribution Snake — awaiting daily GitHub Actions sync</title>
+  <rect x="1" y="1" width="918" height="118" rx="16" fill="#F8FAFC" stroke="#E5DCFA" stroke-width="1.5"/>
+  <text x="460" y="54" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="15" font-weight="600" fill="#423850">Contribution Snake · Automated via GitHub Actions</text>
+  <text x="460" y="78" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="12" fill="#72638E">Run the "Update Profile Assets" workflow to render the live animated snake on @Dunnguyn's calendar.</text>
+</svg>

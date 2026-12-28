@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-labelledby="mochi-research-title">
+  <title id="mochi-research-title">Mochi Researching — pastel tech bunny with glasses and clinical AI notes</title>
+  <circle cx="110" cy="116" r="88" fill="#F5F0FF" stroke="#DDD2FA" stroke-width="1.5"/>
+  <!-- Ears -->
+  <ellipse cx="86" cy="54" rx="13" ry="32" transform="rotate(-8 86 54)" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
+  <ellipse cx="86" cy="56" rx="6.5" ry="20" transform="rotate(-8 86 56)" fill="#F0B9D5" opacity="0.65"/>
+  <ellipse cx="134" cy="54" rx="13" ry="32" transform="rotate(8 134 54)" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
+  <ellipse cx="134" cy="56" rx="6.5" ry="20" transform="rotate(8 134 56)" fill="#F0B9D5" opacity="0.65"/>
+  <!-- Head -->
+  <ellipse cx="110" cy="112" rx="45" ry="37" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
+  <!-- Round Glasses -->
+  <circle cx="93" cy="110" r="12" fill="#E6F8F2" fill-opacity="0.45" stroke="#72638E" stroke-width="2"/>
+  <circle cx="127" cy="110" r="12" fill="#E6F8F2" fill-opacity="0.45" stroke="#72638E" stroke-width="2"/>
+  <line x1="105" y1="110" x2="115" y2="110" stroke="#72638E" stroke-width="2"/>
+  <!-- Eyes -->
+  <circle cx="93" cy="110" r="3.8" fill="#423850"/>
+  <circle cx="127" cy="110" r="3.8" fill="#423850"/>
+  <ellipse cx="80" cy="121" rx="5" ry="3" fill="#F0B9D5" opacity="0.7"/>
+  <ellipse cx="140" cy="121" rx="5" ry="3" fill="#F0B9D5" opacity="0.7"/>
+  <path d="M 105 123 Q 110 127 115 123" fill="none" stroke="#423850" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Research Clipboard -->
+  <rect x="74" y="142" width="72" height="50" rx="8" fill="#FFFFFF" stroke="#76EACD" stroke-width="2"/>
+  <rect x="96" y="136" width="28" height="10" rx="4" fill="#B9AAFA"/>
+  <!-- Clinical cross + graph lines -->
+  <path d="M 92 158 L 92 172 M 85 165 L 99 165" stroke="#F0B9D5" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="108" y1="160" x2="134" y2="160" stroke="#B9AAFA" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="108" y1="168" x2="128" y2="168" stroke="#76EACD" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="108" y1="176" x2="132" y2="176" stroke="#B9AAFA" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Sparkle -->
+  <path d="M 46 82 L 48 88 L 54 90 L 48 92 L 46 98 L 44 92 L 38 90 L 44 88 Z" fill="#B9AAFA"/>
+</svg>

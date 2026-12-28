@@ -1,0 +1,64 @@
+name: Update Profile Assets
+
+on:
+  schedule:
+    # 00:00 UTC = 07:00 GMT+7 daily
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-profile-assets
+  cancel-in-progress: false
+
+jobs:
+  update-assets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate GitHub Stats and 3D Contribution Garden
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Dunnguyn
+        run: python scripts/generate_assets.py
+
+      - name: Generate Contribution Snake (Light & Dark)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Dunnguyn
+          outputs: |
+            assets/generated/snake-light.svg?palette=github-light&color_snake=B9AAFA&color_dots=EFEAF9,D6CCFC,B9AAFA,76EACD,F0B9D5
+            assets/generated/snake-dark.svg?palette=github-dark&color_snake=76EACD&color_dots=252C4D,564B8A,8C7AE6,76EACD,F0B9D5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate generated assets
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit and push updated assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/generated/
+          if git diff --cached --quiet; then
+            echo "No changes to generated assets."
+          else
+            git commit -m "chore(assets): refresh GitHub profile stats and charts [skip ci]"
+            git push
+          fi
