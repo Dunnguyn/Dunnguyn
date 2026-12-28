@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-v2-dark-title hero-v2-dark-desc">
   <title id="hero-v2-dark-title">Katy Nguyễn — Business · Technology · Healthcare</title>
-  <desc id="hero-v2-dark-desc">Editorial dark-mode banner for Katy Nguyễn on a midnight canvas with muted lilac and soft sage geometric orbital lines.</desc>
+  <desc id="hero-v2-dark-desc">Editorial dark-mode banner for Katy Nguyễn on a midnight canvas with a rotating 3D wireframe sphere in muted lilac and soft sage.</desc>
   <defs>
     <linearGradient id="v2-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#17191F"/>
@@ -11,35 +11,61 @@
       <stop offset="55%" stop-color="#A8C3B2"/>
       <stop offset="100%" stop-color="#242730"/>
     </linearGradient>
+    <radialGradient id="sphere-dark" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#3A364A" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#242730" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#17191F" stop-opacity="0.92"/>
+    </radialGradient>
+    <style>
+      .spin-slow {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinGlobe 22s linear infinite;
+      }
+      .meridian-1 { animation: meridianSweep 12s linear infinite 0s; }
+      .meridian-2 { animation: meridianSweep 12s linear infinite -4s; }
+      .meridian-3 { animation: meridianSweep 12s linear infinite -8s; }
+      @keyframes spinGlobe {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes meridianSweep {
+        0% { rx: 86; opacity: 0.22; }
+        25% { rx: 46; opacity: 0.68; }
+        50% { rx: 4; opacity: 0.85; }
+        75% { rx: 46; opacity: 0.68; }
+        100% { rx: 86; opacity: 0.22; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spin-slow, .meridian-1, .meridian-2, .meridian-3 { animation: none; }
+      }
+    </style>
   </defs>
 
   <!-- Midnight Editorial Canvas -->
   <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="12" fill="url(#v2-dark-bg)" stroke="#2C303C" stroke-width="1.5"/>
 
-  <!-- Minimalist Architectural Orbital & Clinical Geometry (Right) -->
-  <g fill="none" stroke-linecap="round">
-    <circle cx="980" cy="140" r="112" stroke="#2F3342" stroke-width="1.2"/>
-    <circle cx="980" cy="140" r="78" stroke="#A8C3B2" stroke-width="1" stroke-dasharray="3 6" opacity="0.55"/>
-    <ellipse cx="980" cy="140" rx="146" ry="52" transform="rotate(-18 980 140)" stroke="#C4B6D6" stroke-width="1" opacity="0.48"/>
-    <ellipse cx="980" cy="140" rx="138" ry="44" transform="rotate(22 980 140)" stroke="#A8C3B2" stroke-width="1" opacity="0.45"/>
-    <!-- Subtle precision axis -->
-    <line x1="850" y1="140" x2="1110" y2="140" stroke="#272A35" stroke-width="0.9"/>
-    <line x1="980" y1="24" x2="980" y2="256" stroke="#272A35" stroke-width="0.9"/>
+  <!-- Rotating 3D Wireframe Sphere (Right) -->
+  <g transform="translate(980, 140)">
+    <ellipse cx="0" cy="102" rx="64" ry="10" fill="#0B0C10" opacity="0.65"/>
+    <circle cx="0" cy="0" r="86" fill="url(#sphere-dark)" stroke="#A8C3B2" stroke-width="1.2" stroke-opacity="0.7"/>
 
-    <!-- Subtle 3D Isometric Architectural Prism -->
-    <g>
-      <polygon points="980,178 1022,156 980,134 938,156" fill="#0E1015" opacity="0.6"/>
-      <polygon points="942,126 980,146 980,186 942,166" fill="#2E2A3D" fill-opacity="0.82" stroke="#C4B6D6" stroke-width="1"/>
-      <polygon points="980,146 1018,126 1018,166 980,186" fill="#22302B" fill-opacity="0.82" stroke="#A8C3B2" stroke-width="1"/>
-      <polygon points="980,106 1018,126 980,146 942,126" fill="#242730" fill-opacity="0.94" stroke="#C4B6D6" stroke-width="1"/>
-      <polygon points="980,118 996,126 980,134 964,126" fill="#C4B6D6" fill-opacity="0.28" stroke="#A8C3B2" stroke-width="0.9"/>
+    <!-- Latitude Rings -->
+    <ellipse cx="0" cy="-42" rx="74" ry="16" fill="none" stroke="#C4B6D6" stroke-width="0.9" opacity="0.45"/>
+    <ellipse cx="0" cy="0" rx="86" ry="22" fill="none" stroke="#C4B6D6" stroke-width="1.1" opacity="0.65"/>
+    <ellipse cx="0" cy="42" rx="74" ry="16" fill="none" stroke="#A8C3B2" stroke-width="0.9" opacity="0.5"/>
+
+    <!-- Animated 3D Longitude Meridians -->
+    <ellipse cx="0" cy="0" rx="68" ry="86" fill="none" stroke="#C4B6D6" stroke-width="1" class="meridian-1"/>
+    <ellipse cx="0" cy="0" rx="36" ry="86" fill="none" stroke="#A8C3B2" stroke-width="1" class="meridian-2"/>
+    <ellipse cx="0" cy="0" rx="12" ry="86" fill="none" stroke="#B8B5BF" stroke-width="0.9" class="meridian-3"/>
+
+    <!-- Outer Rotating Orbital Ring & Nodes -->
+    <g class="spin-slow">
+      <ellipse cx="0" cy="0" rx="118" ry="44" fill="none" stroke="#363B4D" stroke-width="1.1" stroke-dasharray="4 6"/>
+      <circle cx="118" cy="0" r="3.5" fill="#C4B6D6"/>
+      <circle cx="-118" cy="0" r="3" fill="#A8C3B2"/>
     </g>
-
-    <!-- Delicate nodes -->
-    <circle cx="980" cy="146" r="3" fill="#F1EFEB"/>
-    <circle cx="1058" cy="96" r="3.5" fill="#C4B6D6"/>
-    <circle cx="912" cy="182" r="3.5" fill="#A8C3B2"/>
-    <circle cx="1032" cy="202" r="2.8" fill="#242730" stroke="#B8B5BF" stroke-width="0.9"/>
   </g>
 
   <!-- Left-Aligned Editorial Typography -->

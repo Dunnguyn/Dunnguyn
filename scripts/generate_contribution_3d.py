@@ -67,10 +67,10 @@ def render_3d_calendar_svg(data: dict[str, Any], mode: str = "light") -> str:
     total_contribs = int(data.get("total_contributions", 0))
     fetched_at = escape(str(data.get("fetched_at", "")))
 
-    dx = 11.4
-    dy = 6.2
-    origin_x = 186.0
-    origin_y = 132.0
+    dx = 10.6
+    dy = 5.6
+    origin_x = 192.0
+    origin_y = 114.0
 
     prisms: list[str] = []
     for w_idx, week in enumerate(recent_weeks):
@@ -98,7 +98,7 @@ def render_3d_calendar_svg(data: dict[str, Any], mode: str = "light") -> str:
   <text x="802" y="36" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="{t["muted"]}">More</text>
 
   <!-- Isometric Plinth Base -->
-  <polygon points="292,98 632,276 544,322 204,144" fill="{t["levels"][0][2]}" opacity="0.28"/>
+  <polygon points="298,84 612,248 532,292 218,128" fill="{t["levels"][0][2]}" opacity="0.28"/>
 
   <!-- Isometric Voxels -->
 {chr(10).join(prisms)}
