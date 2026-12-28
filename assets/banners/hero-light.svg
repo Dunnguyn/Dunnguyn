@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-v2-light-title hero-v2-light-desc">
-  <title id="hero-v2-light-title">Katy Nguyễn — Business · Technology · Healthcare</title>
-  <desc id="hero-v2-light-desc">Editorial light-mode banner for Katy Nguyễn on an ivory canvas with a rotating 3D wireframe sphere in muted lavender, soft sage, and dusty rose.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hero-v21-light-title hero-v21-light-desc">
+  <title id="hero-v21-light-title">Katy Nguyễn — Business · Technology · Healthcare</title>
+  <desc id="hero-v21-light-desc">Editorial light-mode banner for Katy Nguyễn on an ivory canvas with a rotating 3D wireframe sphere in muted lavender, soft sage, and dusty rose.</desc>
   <defs>
-    <linearGradient id="v2-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="v21-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FAF8F5"/>
       <stop offset="100%" stop-color="#F5F2EE"/>
     </linearGradient>
-    <linearGradient id="v2-light-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="v21-light-rule" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#B29AA5"/>
       <stop offset="50%" stop-color="#C6D5CC"/>
       <stop offset="100%" stop-color="#DDD7E7"/>
@@ -31,11 +31,11 @@
         to { transform: rotate(360deg); }
       }
       @keyframes meridianSweep {
-        0% { rx: 86; opacity: 0.25; }
-        25% { rx: 46; opacity: 0.72; }
+        0% { rx: 92; opacity: 0.25; }
+        25% { rx: 48; opacity: 0.72; }
         50% { rx: 4; opacity: 0.85; }
-        75% { rx: 46; opacity: 0.72; }
-        100% { rx: 86; opacity: 0.25; }
+        75% { rx: 48; opacity: 0.72; }
+        100% { rx: 92; opacity: 0.25; }
       }
       @media (prefers-reduced-motion: reduce) {
         .spin-slow, .meridian-1, .meridian-2, .meridian-3 { animation: none; }
@@ -44,46 +44,37 @@
   </defs>
 
   <!-- Ivory Editorial Canvas -->
-  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="12" fill="url(#v2-light-bg)" stroke="#E7E2DC" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="12" fill="url(#v21-light-bg)" stroke="#E7E2DC" stroke-width="1.5"/>
 
   <!-- Rotating 3D Wireframe Sphere (Right) -->
-  <g transform="translate(980, 140)">
-    <!-- Soft 3D Sphere Shadow -->
-    <ellipse cx="0" cy="102" rx="64" ry="10" fill="#DDD7E7" opacity="0.45"/>
-
-    <!-- Translucent 3D Sphere Body -->
-    <circle cx="0" cy="0" r="86" fill="url(#sphere-light)" stroke="#C6D5CC" stroke-width="1.3"/>
-
-    <!-- Latitude Rings -->
-    <ellipse cx="0" cy="-42" rx="74" ry="16" fill="none" stroke="#B29AA5" stroke-width="0.9" opacity="0.55"/>
-    <ellipse cx="0" cy="0" rx="86" ry="22" fill="none" stroke="#B29AA5" stroke-width="1.1" opacity="0.75"/>
-    <ellipse cx="0" cy="42" rx="74" ry="16" fill="none" stroke="#C6D5CC" stroke-width="0.9" opacity="0.65"/>
-
-    <!-- Animated 3D Longitude Meridians -->
-    <ellipse cx="0" cy="0" rx="68" ry="86" fill="none" stroke="#B29AA5" stroke-width="1" class="meridian-1"/>
-    <ellipse cx="0" cy="0" rx="36" ry="86" fill="none" stroke="#8FA899" stroke-width="1" class="meridian-2"/>
-    <ellipse cx="0" cy="0" rx="12" ry="86" fill="none" stroke="#746E78" stroke-width="0.9" class="meridian-3"/>
-
-    <!-- Outer Rotating Orbital Ring & Nodes -->
+  <g transform="translate(975, 160)">
+    <ellipse cx="0" cy="110" rx="68" ry="10" fill="#DDD7E7" opacity="0.45"/>
+    <circle cx="0" cy="0" r="92" fill="url(#sphere-light)" stroke="#C6D5CC" stroke-width="1.3"/>
+    <ellipse cx="0" cy="-45" rx="79" ry="17" fill="none" stroke="#B29AA5" stroke-width="0.9" opacity="0.55"/>
+    <ellipse cx="0" cy="0" rx="92" ry="24" fill="none" stroke="#B29AA5" stroke-width="1.1" opacity="0.75"/>
+    <ellipse cx="0" cy="45" rx="79" ry="17" fill="none" stroke="#C6D5CC" stroke-width="0.9" opacity="0.65"/>
+    <ellipse cx="0" cy="0" rx="72" ry="92" fill="none" stroke="#B29AA5" stroke-width="1" class="meridian-1"/>
+    <ellipse cx="0" cy="0" rx="38" ry="92" fill="none" stroke="#8FA899" stroke-width="1" class="meridian-2"/>
+    <ellipse cx="0" cy="0" rx="12" ry="92" fill="none" stroke="#746E78" stroke-width="0.9" class="meridian-3"/>
     <g class="spin-slow">
-      <ellipse cx="0" cy="0" rx="118" ry="44" fill="none" stroke="#DDD7E7" stroke-width="1.1" stroke-dasharray="4 6"/>
-      <circle cx="118" cy="0" r="3.5" fill="#B29AA5"/>
-      <circle cx="-118" cy="0" r="3" fill="#C6D5CC"/>
+      <ellipse cx="0" cy="0" rx="126" ry="46" fill="none" stroke="#DDD7E7" stroke-width="1.1" stroke-dasharray="4 6"/>
+      <circle cx="126" cy="0" r="3.5" fill="#B29AA5"/>
+      <circle cx="-126" cy="0" r="3" fill="#C6D5CC"/>
     </g>
   </g>
 
   <!-- Left-Aligned Editorial Typography -->
-  <text x="72" y="106" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="50" font-weight="400" letter-spacing="0.3" fill="#39363E">Katy Nguyễn</text>
+  <text x="72" y="122" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="54" font-weight="400" letter-spacing="0.3" fill="#39363E">Katy Nguyễn</text>
 
   <!-- Hairline Accent Rule -->
-  <rect x="74" y="124" width="96" height="1.8" fill="url(#v2-light-rule)"/>
+  <rect x="74" y="142" width="104" height="2" fill="url(#v21-light-rule)"/>
 
   <!-- Primary Positioning -->
-  <text x="72" y="160" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="14.5" font-weight="600" letter-spacing="2.2" fill="#39363E">BUSINESS  ·  TECHNOLOGY  ·  HEALTHCARE</text>
+  <text x="72" y="182" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="15" font-weight="600" letter-spacing="2.4" fill="#39363E">BUSINESS  ·  TECHNOLOGY  ·  HEALTHCARE</text>
 
   <!-- Editorial Tagline -->
-  <text x="72" y="194" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="16" font-weight="400" fill="#746E78">Turning complex problems into thoughtful digital solutions.</text>
+  <text x="72" y="218" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="17" font-weight="400" fill="#746E78">Turning complex problems into thoughtful digital solutions.</text>
 
   <!-- Secondary Focus Line -->
-  <text x="72" y="232" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="500" letter-spacing="0.6" fill="#746E78">IT Business Analysis   ·   Human-Centered AI   ·   Digital Health</text>
+  <text x="72" y="258" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" letter-spacing="0.6" fill="#746E78">IT Business Analysis   ·   AI Product Development   ·   Digital Health</text>
 </svg>

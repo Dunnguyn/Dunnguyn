@@ -110,6 +110,48 @@ class TestProfileAssetsAndConfig(unittest.TestCase):
             with self.subTest(asset=ref):
                 self.assertTrue(target.exists(), f"Missing asset referenced in README: {ref}")
 
+    def test_light_dark_svg_pairs_complete(self) -> None:
+        required_pairs = [
+            ("assets/banners/hero-light.svg", "assets/banners/hero-dark.svg"),
+            ("assets/animations/typing-light.svg", "assets/animations/typing-dark.svg"),
+            ("assets/generated/stats-light.svg", "assets/generated/stats-dark.svg"),
+            ("assets/generated/snake-light.svg", "assets/generated/snake-dark.svg"),
+            ("assets/generated/contribution-3d-light.svg", "assets/generated/contribution-3d-dark.svg"),
+            ("assets/mascots/mochi-emblem-light.svg", "assets/mascots/mochi-emblem-dark.svg"),
+        ]
+        for light_rel, dark_rel in required_pairs:
+            with self.subTest(pair=(light_rel, dark_rel)):
+                self.assertTrue((ROOT / light_rel).exists(), f"Missing {light_rel}")
+                self.assertTrue((ROOT / dark_rel).exists(), f"Missing {dark_rel}")
+
+    def test_featured_repo_urls_in_readme_match_config(self) -> None:
+        cfg = json.loads((ROOT / "config" / "profile.json").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for repo in cfg.get("featured_public_repos", []):
+            expected_url = f"https://github.com/Dunnguyn/{repo}"
+            with self.subTest(repo=repo):
+                self.assertIn(expected_url, readme, f"Featured repo URL missing from README: {expected_url}")
+        for repo in cfg.get("secondary_public_repos", []):
+            expected_url = f"https://github.com/Dunnguyn/{repo}"
+            with self.subTest(secondary_repo=repo):
+                self.assertIn(expected_url, readme, f"Secondary repo URL missing from README: {expected_url}")
+
+    def test_no_medreview_in_profile_visible_content(self) -> None:
+        visible_paths = [
+            ROOT / "README.md",
+            ROOT / "config" / "profile.json",
+            *list((ROOT / "assets").rglob("*.svg")),
+            *list((ROOT / "scripts").glob("*.py")),
+        ]
+        for path in visible_paths:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                self.assertNotIn(
+                    "medreview",
+                    text.lower(),
+                    f"MedReview reference must not appear in profile-visible file: {path.relative_to(ROOT)}",
+                )
+
     def test_no_hardcoded_secrets(self) -> None:
         secret_patterns = [
             re.compile(r"ghp_[A-Za-z0-9]{20,}"),

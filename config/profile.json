@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "concept": "Quiet Elegance x Clinical Intelligence",
+  "version": "2.1",
+  "concept": "Quiet Elegance — Intelligence with Purpose",
   "profile": {
     "full_name": "Nguyễn Thị Thùy Dung",
     "english_name": "Katy Nguyễn",
@@ -8,7 +8,7 @@
     "university": "National Economics University (NEU), Vietnam",
     "major": "Information Technology & Digital Transformation",
     "status": "Final-year student",
-    "primary_direction": "IT Business Analyst",
+    "primary_direction": "IT Business Analyst & AI Product Development",
     "long_term_direction": "Forward Deployed Engineer in AI Healthcare",
     "tagline_primary": "Business · Technology · Healthcare",
     "tagline_secondary": "Turning complex problems into thoughtful digital solutions.",
@@ -17,11 +17,13 @@
   "design_tokens": {
     "light": {
       "ivory_bg": "#FAF8F5",
+      "surface": "#FFFFFF",
       "lavender_mist": "#DDD7E7",
       "soft_sage": "#C6D5CC",
       "dusty_rose": "#B29AA5",
       "charcoal": "#39363E",
-      "secondary_text": "#746E78"
+      "secondary_text": "#746E78",
+      "border": "#E7E2DC"
     },
     "dark": {
       "midnight": "#17191F",
@@ -29,24 +31,33 @@
       "muted_lilac": "#C4B6D6",
       "soft_sage": "#A8C3B2",
       "pearl": "#F1EFEB",
-      "secondary_text": "#B8B5BF"
+      "secondary_text": "#B8B5BF",
+      "border": "#2C303C"
     }
   },
-  "verified_public_repos": [
-    "K5-L3A-Day01-NguyenThiThuyDung-2A202603552-LLMFoundation",
-    "K5-L3A-DAY04-NguyenThiThuyDung-2A202603552-ReactLoopAgent",
-    "K5-L3A-DAY06-NguyenThiThuyDung-2A202603552-DataIngestion",
-    "K5-L3A-DAY07-NguyenThiThuyDung-2A202603552-RetrievalContext",
-    "K5-L3A-Day9-NguyenThiThuyDung-2A202603552-Evaluation-and-Failure-Analysis",
-    "K5-L3A-NguyenThiThuyDung-2A202603552-Guardrails-HITL-Responsible-AI",
-    "K5-L3A-DAY14-NguyenThiThuyDung-2A202603552-Deployment-Benchmark-Observability",
-    "K5-Track1-Day22-2A202603552-NguyenThiThuyDung-AI-Ethics-Safety-Responsible-AI-Law",
-    "K5-Track1-Day23-2A202603552-NguyenThiThuyDung-AI-Product-Roadmap",
-    "K5-Track1-Day24-2A202603552-NguyenThiThuyDung-AI-Product-Economics",
-    "K5-Track1-Day27-2A202603552-NguyenThiThuyDung-AI-Product-Growth",
-    "K5-Track1-Day28-2A202603552-NguyenThiThuyDung-Monetization-Pricing-GTM",
+  "featured_public_repos": [
+    "K5-Track1-Day17-NguyenThiThuyDung",
+    "K5-Track1-Day19-Team2",
+    "K5-Track1-Day21-2A202603552-NguyenThiThuyDung",
+    "K5-Track1-Day25-Team1-Stakeholder-Management",
     "Smart_Running_Checkpoint_IoT",
-    "Basic-Image-Processing-System",
-    "supermarket-management-dotnet"
+    "K5-L3A-DAY07-NguyenThiThuyDung-2A202603552-RetrievalContext",
+    "K5-L3A-DAY06-NguyenThiThuyDung-2A202603552-DataIngestion",
+    "Basic-Image-Processing-System"
+  ],
+  "secondary_public_repos": [
+    "supermarket-management-dotnet",
+    "K5-L3A-DAY12-NguyenThiThuyDung-2A202603552-AI-SDLC-Dao-Den-Long",
+    "K5-Track1-Day23-2A202603552-NguyenThiThuyDung-AI-Product-Roadmap",
+    "K5-L3-Track1-DAY26-Nhom1-AIAdoptionChangeManagement-",
+    "K5-Track1-Day27-2A202603552-NguyenThiThuyDung-AI-Product-Growth"
+  ],
+  "recommended_pinned_repos": [
+    "K5-Track1-Day19-Team2",
+    "K5-Track1-Day17-NguyenThiThuyDung",
+    "K5-Track1-Day21-2A202603552-NguyenThiThuyDung",
+    "Smart_Running_Checkpoint_IoT",
+    "K5-L3A-DAY07-NguyenThiThuyDung-2A202603552-RetrievalContext",
+    "K5-Track1-Day25-Team1-Stakeholder-Management"
   ]
 }

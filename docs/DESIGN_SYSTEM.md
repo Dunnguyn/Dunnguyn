@@ -1,8 +1,8 @@
-# Design System — V2.0: Quiet Elegance × Clinical Intelligence
+# Design System — V2.1: Quiet Elegance — Intelligence with Purpose
 
 ## 1. Visual Concept
 
-An understated, editorial personal portfolio balancing Scandinavian/Japanese minimalism with contemporary healthcare technology branding. High-contrast serif + sans-serif typography, hairline geometry, generous whitespace, and a muted palette replace decorative clutter.
+An understated, editorial personal portfolio balancing Scandinavian/Japanese minimalism with contemporary healthcare technology branding. High-contrast serif + sans-serif typography, hairline geometry, generous whitespace, and a muted palette replace decorative clutter. V2.1 refines the hero canvas to `1200 × 320`, expands the typing cycle to four calm focus statements, and aligns Selected Work and Capabilities with verified public repositories.
 
 ## 2. Color Tokens
 
