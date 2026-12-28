@@ -99,6 +99,10 @@ LLM Applications · AI Agents · RAG & Context Engineering · AI Evaluation · G
   <img alt="3D Contribution Calendar for Dunnguyn" src="./assets/generated/contribution-3d-light.svg" width="100%" />
 </picture>
 
+<div align="right">
+  <sub><a href="https://dunnguyn.github.io/Dunnguyn/">↗ Open Interactive 3D View (Drag to Rotate Sphere &amp; Calendar)</a></sub>
+</div>
+
 ---
 
 <div align="center">

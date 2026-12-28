@@ -6,6 +6,7 @@ untouched so the profile never breaks.
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -52,6 +53,21 @@ def main() -> int:
     for path, content in outputs.items():
         _write_validated_svg(path, content)
         print(f"[OK] Generated {path.relative_to(ROOT)}")
+
+    # Export sanitized public contribution data for the Interactive 3D GitHub Pages view
+    pages_data_path = ROOT / "docs" / "data" / "contributions.json"
+    pages_data_path.parent.mkdir(parents=True, exist_ok=True)
+    export_payload = {
+        "username": data.get("username", username),
+        "fetched_at": data.get("fetched_at", ""),
+        "total_contributions": data.get("total_contributions", 0),
+        "active_days": data.get("active_days", 0),
+        "current_streak": data.get("current_streak", 0),
+        "longest_streak": data.get("longest_streak", 0),
+        "weeks": data.get("weeks", [])[-26:],
+    }
+    pages_data_path.write_text(json.dumps(export_payload, indent=2), encoding="utf-8")
+    print(f"[OK] Exported {pages_data_path.relative_to(ROOT)}")
 
     return 0
 

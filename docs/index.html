@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katy Nguyễn — Interactive 3D Studio</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --border: #E7E2DC;
+      --text: #39363E;
+      --muted: #746E78;
+      --accent: #B29AA5;
+      --sage: #C6D5CC;
+      --lavender: #DDD7E7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17191F;
+        --surface: #1E2129;
+        --border: #2C303C;
+        --text: #F1EFEB;
+        --muted: #B8B5BF;
+        --accent: #C4B6D6;
+        --sage: #A8C3B2;
+        --lavender: #443F52;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      font-size: 2rem;
+    }
+    .subtitle { color: var(--muted); font-size: 0.92rem; }
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    @media (min-width: 900px) {
+      main { grid-template-columns: 1fr 1.35fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+    .viewport {
+      width: 100%;
+      height: 400px;
+      position: relative;
+      cursor: grab;
+    }
+    .viewport:active { cursor: grabbing; }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Katy Nguyễn</h1>
+      <p class="subtitle">Quiet Elegance × Clinical Intelligence · Interactive 3D View</p>
+    </div>
+    <a class="back-link" href="https://github.com/Dunnguyn">← Back to GitHub Profile</a>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">3D Orbital Sphere</span>
+        <span class="hint">Drag to rotate · Scroll to zoom</span>
+      </div>
+      <div id="globe-viewport" class="viewport"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">3D Contribution Calendar</span>
+        <span id="cal-meta" class="hint">Drag to rotate · Hover bars for details</span>
+      </div>
+      <div id="calendar-viewport" class="viewport">
+        <div id="cal-tooltip" class="tooltip"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Creating with curiosity. Building with purpose. · @Dunnguyn</footer>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const palette = isDark
+      ? { bg: 0x1E2129, sphere: 0xC4B6D6, ring: 0xA8C3B2, levels: [0x242730, 0x443F52, 0x6F8779, 0xA8C3B2, 0xC4B6D6] }
+      : { bg: 0xFFFFFF, sphere: 0xB29AA5, ring: 0x8FA899, levels: [0xEFECE6, 0xDDD7E7, 0xC6D5CC, 0xB29AA5, 0x39363E] };
+
+    // 1. Interactive 3D Orbital Sphere
+    function initGlobe() {
+      const container = document.getElementById('globe-viewport');
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(palette.bg);
+
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.2, 5.2);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.2;
+
+      const group = new THREE.Group();
+      const sphereGeo = new THREE.SphereGeometry(1.55, 24, 18);
+      const wireMat = new THREE.MeshBasicMaterial({ color: palette.sphere, wireframe: true, transparent: true, opacity: 0.55 });
+      group.add(new THREE.Mesh(sphereGeo, wireMat));
+
+      const ringGeo = new THREE.TorusGeometry(2.15, 0.015, 16, 100);
+      const ringMat = new THREE.MeshBasicMaterial({ color: palette.ring, transparent: true, opacity: 0.75 });
+      const ring1 = new THREE.Mesh(ringGeo, ringMat);
+      ring1.rotation.x = Math.PI / 2.6;
+      ring1.rotation.y = 0.35;
+      group.add(ring1);
+
+      const ring2 = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: palette.sphere, transparent: true, opacity: 0.45 }));
+      ring2.rotation.x = -Math.PI / 3;
+      ring2.rotation.z = 0.5;
+      group.add(ring2);
+
+      scene.add(group);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // 2. Interactive 3D Contribution Calendar
+    async function initCalendar() {
+      const container = document.getElementById('calendar-viewport');
+      const tooltip = document.getElementById('cal-tooltip');
+      const meta = document.getElementById('cal-meta');
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(palette.bg);
+
+      const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 200);
+      camera.position.set(14, 13, 16);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.target.set(0, 0.5, 0);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.7);
+      dirLight.position.set(12, 22, 10);
+      scene.add(dirLight);
+
+      let data = { weeks: [], total_contributions: 0 };
+      try {
+        const res = await fetch('./data/contributions.json');
+        if (res.ok) data = await res.json();
+      } catch (_) {}
+
+      if (data.total_contributions) {
+        meta.textContent = `${data.total_contributions.toLocaleString()} contributions (365d) · Drag to rotate`;
+      }
+
+      const weeks = data.weeks || [];
+      const bars = [];
+      const spacing = 0.82;
+      const xOffset = (weeks.length * spacing) / 2;
+      const zOffset = (7 * spacing) / 2;
+
+      weeks.forEach((week, wIdx) => {
+        week.slice(0, 7).forEach((day, dIdx) => {
+          const lvl = Math.max(0, Math.min(4, day.level || 0));
+          const h = 0.18 + lvl * 0.75;
+          const geo = new THREE.BoxGeometry(0.68, h, 0.68);
+          const mat = new THREE.MeshStandardMaterial({ color: palette.levels[lvl], roughness: 0.55, metalness: 0.05 });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(wIdx * spacing - xOffset, h / 2, dIdx * spacing - zOffset);
+          mesh.userData = { date: day.date, count: day.count };
+          scene.add(mesh);
+          bars.push(mesh);
+        });
+      });
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      container.addEventListener('pointermove', (e) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(bars);
+        if (hits.length > 0) {
+          const { date, count } = hits[0].object.userData;
+          tooltip.textContent = `${date}: ${count} contribution${count === 1 ? '' : 's'}`;
+          tooltip.style.left = `${e.clientX - rect.left + 12}px`;
+          tooltip.style.top = `${e.clientY - rect.top - 28}px`;
+          tooltip.style.opacity = '1';
+        } else {
+          tooltip.style.opacity = '0';
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    initGlobe();
+    initCalendar();
+  </script>
+</body>
+</html>
