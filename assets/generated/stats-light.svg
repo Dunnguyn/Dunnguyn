@@ -4,13 +4,13 @@
 
   <!-- Header -->
   <text x="32" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" fill="#39363E">Activity Overview</text>
-  <text x="848" y="37" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">@Dunnguyn · Updated 2026-12-28 11:33 UTC</text>
+  <text x="848" y="37" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">@Dunnguyn · Updated 2026-12-28 11:38 UTC</text>
   <line x1="32" y1="52" x2="848" y2="52" stroke="#E7E2DC" stroke-width="1"/>
 
   <!-- Left: 6 Compact Metrics -->
   <g transform="translate(32, 74)">
     <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">CONTRIBUTIONS (365D)</text>
-    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">315</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">316</text>
   </g>
   <g transform="translate(216, 74)">
     <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">ACTIVE DAYS</text>
@@ -45,30 +45,30 @@
     <rect x="0" y="6" width="136.8" height="4" rx="2" fill="#B29AA5"/>
   </g>
   <g transform="translate(616, 110)">
-    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">C#</text>
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">HTML</text>
     <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
     <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
     <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#8FA899"/>
   </g>
   <g transform="translate(616, 134)">
-    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">JavaScript</text>
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">TypeScript</text>
     <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
     <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
     <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#A89BB9"/>
   </g>
   <g transform="translate(616, 158)">
-    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">TypeScript</text>
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">C#</text>
     <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
     <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
     <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#9EA3B0"/>
   </g>
   <g transform="translate(616, 182)">
-    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">HTML</text>
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">JavaScript</text>
     <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
     <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
     <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#C5B4A3"/>
   </g>
 
   <!-- Footer Scope Note -->
-  <text x="32" y="218" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">Public repos &amp; contribution calendar (last 365d) (daily counts estimated from activity levels) · Primary language share across non-fork public repositories</text>
+  <text x="32" y="218" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">Public repos &amp; contribution calendar (last 365d) · Primary language share across non-fork public repositories</text>
 </svg>
