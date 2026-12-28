@@ -16,11 +16,10 @@
 
 ## About
 
-I am **Nguyễn Thị Thùy Dung (Katy Nguyễn)**, a final-year Information Technology & Digital Transformation student at National Economics University (NEU), Vietnam.
+I am **Nguyen Thi Thuy Dung (Katy Nguyen)**, a final-year Information Technology & Digital Transformation student at National Economics University (NEU), Vietnam.
 
 I turn complex workflows into clear requirements, structured data, and human-centered software. My interests span IT Business Analysis, AI product development, and responsible AI, with a long-term goal of becoming a **Forward Deployed Engineer in AI Healthcare**.
 
-Currently working on **T2DM Clinical Agent**, a graduation-thesis research prototype exploring clinical visit support, longitudinal monitoring, HL7 FHIR R4, bitemporal event memory, and human review.
 
 ---
 
