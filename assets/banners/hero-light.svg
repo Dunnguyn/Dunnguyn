@@ -1,140 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hero-light-title hero-light-desc">
-  <title id="hero-light-title">Katy Nguyễn — Bridging Business, Technology &amp; Healthcare</title>
-  <desc id="hero-light-desc">Pastel lavender, mint, and soft rose hero banner featuring Katy Nguyễn, orbital AI and digital healthcare motifs, and Mochi the tech bunny mascot.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-v2-light-title hero-v2-light-desc">
+  <title id="hero-v2-light-title">Katy Nguyễn — Business · Technology · Healthcare</title>
+  <desc id="hero-v2-light-desc">Editorial light-mode banner for Katy Nguyễn on an ivory canvas with muted lavender, soft sage, and dusty rose geometric orbital lines.</desc>
   <defs>
-    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F5F0FF"/>
-      <stop offset="52%" stop-color="#F8FAFC"/>
-      <stop offset="100%" stop-color="#E6F8F2"/>
+    <linearGradient id="v2-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#F5F2EE"/>
     </linearGradient>
-    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#B9AAFA"/>
-      <stop offset="55%" stop-color="#76EACD"/>
-      <stop offset="100%" stop-color="#F0B9D5"/>
+    <linearGradient id="v2-light-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B29AA5"/>
+      <stop offset="50%" stop-color="#C6D5CC"/>
+      <stop offset="100%" stop-color="#DDD7E7"/>
     </linearGradient>
-    <radialGradient id="blob-lav" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#B9AAFA" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#B9AAFA" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="blob-mint" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#76EACD" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#76EACD" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="blob-rose" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F0B9D5" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#F0B9D5" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#72638E" flood-opacity="0.12"/>
-    </filter>
-    <style>
-      .float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
-      .pulse-soft { animation: pulseSoft 4s ease-in-out infinite; }
-      @keyframes floatSlow {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-6px); }
-      }
-      @keyframes pulseSoft {
-        0%, 100% { opacity: 0.55; }
-        50% { opacity: 1; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .float-slow, .pulse-soft { animation: none; }
-      }
-    </style>
   </defs>
 
-  <!-- Canvas -->
-  <rect x="0" y="0" width="1200" height="320" rx="24" fill="url(#bg-light)" stroke="#E5DCFA" stroke-width="1.5"/>
+  <!-- Ivory Editorial Canvas -->
+  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="12" fill="url(#v2-light-bg)" stroke="#E7E2DC" stroke-width="1.5"/>
 
-  <!-- Organic pastel glow blobs -->
-  <circle cx="140" cy="70" r="190" fill="url(#blob-lav)"/>
-  <circle cx="1040" cy="250" r="210" fill="url(#blob-mint)"/>
-  <circle cx="790" cy="75" r="150" fill="url(#blob-rose)"/>
-
-  <!-- Delicate orbital rings -->
-  <ellipse cx="970" cy="165" rx="175" ry="62" transform="rotate(-14 970 165)" fill="none" stroke="#B9AAFA" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.65"/>
-  <ellipse cx="970" cy="165" rx="135" ry="44" transform="rotate(18 970 165)" fill="none" stroke="#76EACD" stroke-width="1.3" opacity="0.75"/>
-
-  <!-- Subtle AI & Healthcare constellation on left-bottom -->
-  <g opacity="0.55" stroke="#B9AAFA" stroke-width="1.2" fill="none">
-    <path d="M 76 268 L 136 268 L 152 246 L 166 284 L 182 256 L 194 268 L 258 268" stroke="#76EACD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="76" cy="268" r="3.5" fill="#B9AAFA" stroke="none"/>
-    <circle cx="258" cy="268" r="3.5" fill="#76EACD" stroke="none"/>
-    <circle cx="298" cy="268" r="2.5" fill="#F0B9D5" stroke="none"/>
+  <!-- Minimalist Architectural Orbital & Clinical Geometry (Right) -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="980" cy="140" r="112" stroke="#DDD7E7" stroke-width="1.2"/>
+    <circle cx="980" cy="140" r="78" stroke="#C6D5CC" stroke-width="1.1" stroke-dasharray="3 6"/>
+    <ellipse cx="980" cy="140" rx="146" ry="52" transform="rotate(-18 980 140)" stroke="#B29AA5" stroke-width="1" opacity="0.65"/>
+    <ellipse cx="980" cy="140" rx="138" ry="44" transform="rotate(22 980 140)" stroke="#C6D5CC" stroke-width="1" opacity="0.8"/>
+    <!-- Subtle precision axis -->
+    <line x1="850" y1="140" x2="1110" y2="140" stroke="#E5DFD8" stroke-width="0.9"/>
+    <line x1="980" y1="24" x2="980" y2="256" stroke="#E5DFD8" stroke-width="0.9"/>
+    <!-- Delicate nodes -->
+    <circle cx="980" cy="140" r="4" fill="#39363E"/>
+    <circle cx="1058" cy="96" r="3.5" fill="#B29AA5"/>
+    <circle cx="912" cy="182" r="3.5" fill="#C6D5CC"/>
+    <circle cx="1032" cy="202" r="2.8" fill="#DDD7E7" stroke="#746E78" stroke-width="0.8"/>
   </g>
 
-  <!-- Sparkles -->
-  <g class="pulse-soft">
-    <path d="M 785 72 L 788 80 L 796 83 L 788 86 L 785 94 L 782 86 L 774 83 L 782 80 Z" fill="#B9AAFA"/>
-    <path d="M 1118 92 L 1120 98 L 1126 100 L 1120 102 L 1118 108 L 1116 102 L 1110 100 L 1116 98 Z" fill="#76EACD"/>
-    <path d="M 830 245 L 832 250 L 837 252 L 832 254 L 830 259 L 828 254 L 823 252 L 828 250 Z" fill="#F0B9D5"/>
-    <circle cx="670" cy="64" r="3" fill="#76EACD"/>
-    <circle cx="1095" cy="238" r="3.5" fill="#B9AAFA"/>
-  </g>
+  <!-- Left-Aligned Editorial Typography -->
+  <text x="72" y="106" font-family="Georgia, 'Times New Roman', 'Noto Serif', serif" font-size="50" font-weight="400" letter-spacing="0.3" fill="#39363E">Katy Nguyễn</text>
 
-  <!-- Brand Pill -->
-  <g transform="translate(72, 54)">
-    <rect x="0" y="0" width="286" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.88" stroke="#DDD2FA" stroke-width="1"/>
-    <circle cx="18" cy="16" r="5" fill="#76EACD"/>
-    <text x="32" y="20.5" font-family="'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.6" fill="#72638E">HEALING INTELLIGENCE · @DUNNGUYN</text>
-  </g>
+  <!-- Hairline Accent Rule -->
+  <rect x="74" y="124" width="96" height="1.8" fill="url(#v2-light-rule)"/>
 
-  <!-- Main Heading -->
-  <text x="72" y="150" font-family="'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="54" font-weight="700" letter-spacing="-0.8" fill="#423850">Katy Nguyễn</text>
+  <!-- Primary Positioning -->
+  <text x="72" y="160" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="14.5" font-weight="600" letter-spacing="2.2" fill="#39363E">BUSINESS  ·  TECHNOLOGY  ·  HEALTHCARE</text>
 
-  <!-- Accent Gradient Bar -->
-  <rect x="74" y="166" width="164" height="5" rx="2.5" fill="url(#accent-grad)"/>
+  <!-- Editorial Tagline -->
+  <text x="72" y="194" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="16" font-weight="400" fill="#746E78">Turning complex problems into thoughtful digital solutions.</text>
 
-  <!-- Primary Tagline -->
-  <text x="72" y="204" font-family="'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="600" fill="#423850">Bridging Business, Technology &amp; Healthcare.</text>
-
-  <!-- Secondary Tagline -->
-  <text x="72" y="234" font-family="'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" font-weight="400" fill="#72638E">Turning curiosity into meaningful technology · IT Business Analysis &amp; Human-Centered AI</text>
-
-  <!-- Mochi the Tech Bunny Mascot (Original Illustration) -->
-  <g transform="translate(888, 66)" filter="url(#soft-shadow)">
-    <g class="float-slow">
-      <!-- Soft halo card -->
-    <circle cx="84" cy="100" r="80" fill="#FFFFFF" fill-opacity="0.72" stroke="#E5DCFA" stroke-width="1.5"/>
-
-    <!-- Ears -->
-    <ellipse cx="62" cy="40" rx="14" ry="34" transform="rotate(-10 62 40)" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
-    <ellipse cx="62" cy="42" rx="7" ry="22" transform="rotate(-10 62 42)" fill="#F0B9D5" opacity="0.65"/>
-    <ellipse cx="106" cy="40" rx="14" ry="34" transform="rotate(10 106 40)" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
-    <ellipse cx="106" cy="42" rx="7" ry="22" transform="rotate(10 106 42)" fill="#F0B9D5" opacity="0.65"/>
-
-    <!-- Mint Tech Headset Band -->
-    <path d="M 38 102 C 38 66, 130 66, 130 102" fill="none" stroke="#76EACD" stroke-width="5" stroke-linecap="round"/>
-
-    <!-- Head -->
-    <ellipse cx="84" cy="106" rx="46" ry="39" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="2.2"/>
-
-    <!-- Headset Earcups -->
-    <rect x="31" y="92" width="12" height="24" rx="6" fill="#76EACD" stroke="#423850" stroke-width="1.4"/>
-    <rect x="125" y="92" width="12" height="24" rx="6" fill="#76EACD" stroke="#423850" stroke-width="1.4"/>
-
-    <!-- Eyes -->
-    <circle cx="67" cy="104" r="4.5" fill="#423850"/>
-    <circle cx="68.5" cy="102.5" r="1.5" fill="#FFFFFF"/>
-    <circle cx="101" cy="104" r="4.5" fill="#423850"/>
-    <circle cx="102.5" cy="102.5" r="1.5" fill="#FFFFFF"/>
-
-    <!-- Rosy Cheeks -->
-    <ellipse cx="56" cy="113" rx="6" ry="3.5" fill="#F0B9D5" opacity="0.7"/>
-    <ellipse cx="112" cy="113" rx="6" ry="3.5" fill="#F0B9D5" opacity="0.7"/>
-
-    <!-- Nose & Smile -->
-    <ellipse cx="84" cy="111" rx="3" ry="2" fill="#F0B9D5"/>
-    <path d="M 78 116 Q 84 121 90 116" fill="none" stroke="#423850" stroke-width="1.8" stroke-linecap="round"/>
-
-    <!-- Mini Laptop -->
-    <rect x="52" y="134" width="64" height="36" rx="8" fill="#B9AAFA" stroke="#423850" stroke-width="1.6"/>
-    <!-- Healthcare + AI Heartbeat Emblem on Laptop -->
-    <path d="M 73 152 L 79 152 L 82 146 L 86 158 L 89 152 L 95 152" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Paws -->
-    <ellipse cx="56" cy="144" rx="7" ry="5" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="1.6"/>
-    <ellipse cx="112" cy="144" rx="7" ry="5" fill="#FFFFFF" stroke="#B9AAFA" stroke-width="1.6"/>
-    </g>
-  </g>
+  <!-- Secondary Focus Line -->
+  <text x="72" y="232" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="500" letter-spacing="0.6" fill="#746E78">IT Business Analysis   ·   Human-Centered AI   ·   Digital Health</text>
 </svg>

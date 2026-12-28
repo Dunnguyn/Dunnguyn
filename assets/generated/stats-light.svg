@@ -1,90 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 278" width="920" height="278" role="img" aria-labelledby="stats-title-light">
-  <title id="stats-title-light">GitHub Activity Overview for Dunnguyn</title>
-  <rect x="1" y="1" width="918" height="276" rx="20" fill="#F8FAFC" stroke="#E5DCFA" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 236" width="880" height="236" role="img" aria-labelledby="stats-v2-title-light">
+  <title id="stats-v2-title-light">GitHub Activity Summary for Dunnguyn</title>
+  <rect x="0.75" y="0.75" width="878.5" height="234.5" rx="10" fill="#FAF8F5" stroke="#E7E2DC" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="28" y="42" font-family="'Segoe UI', Inter, sans-serif" font-size="19" font-weight="700" fill="#423850">GitHub Activity Overview</text>
-  <rect x="268" y="24" width="114" height="24" rx="12" fill="#E6F8F2"/>
-  <text x="325" y="40" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600" fill="#2A6B5D">@Dunnguyn</text>
-  <text x="892" y="40" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="#72638E">Updated 2026-12-28 08:30 UTC</text>
+  <text x="32" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" fill="#39363E">Activity Overview</text>
+  <text x="848" y="37" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">@Dunnguyn · Updated 2026-12-28 09:04 UTC</text>
+  <line x1="32" y1="52" x2="848" y2="52" stroke="#E7E2DC" stroke-width="1"/>
 
-  <!-- Left: 6 Metric Cards -->
-  <g transform="translate(28, 78)">
-    <rect x="0" y="0" width="182" height="68" rx="14" fill="#FFFFFF" stroke="#E5DCFA" stroke-width="1.2"/>
-    <rect x="14" y="16" width="4" height="36" rx="2" fill="#B9AAFA"/>
-    <text x="28" y="31" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="500" fill="#72638E">Total Contributions</text>
-    <text x="28" y="54" font-family="'Segoe UI', Inter, sans-serif" font-size="22" font-weight="700" fill="#423850">247</text>
+  <!-- Left: 6 Compact Metrics -->
+  <g transform="translate(32, 74)">
+    <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">CONTRIBUTIONS (365D)</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">313</text>
   </g>
-  <g transform="translate(224, 78)">
-    <rect x="0" y="0" width="182" height="68" rx="14" fill="#FFFFFF" stroke="#E5DCFA" stroke-width="1.2"/>
-    <rect x="14" y="16" width="4" height="36" rx="2" fill="#76EACD"/>
-    <text x="28" y="31" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="500" fill="#72638E">Active Days</text>
-    <text x="28" y="54" font-family="'Segoe UI', Inter, sans-serif" font-size="22" font-weight="700" fill="#423850">49</text>
+  <g transform="translate(216, 74)">
+    <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">ACTIVE DAYS</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">79</text>
   </g>
-  <g transform="translate(420, 78)">
-    <rect x="0" y="0" width="182" height="68" rx="14" fill="#FFFFFF" stroke="#E5DCFA" stroke-width="1.2"/>
-    <rect x="14" y="16" width="4" height="36" rx="2" fill="#F0B9D5"/>
-    <text x="28" y="31" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="500" fill="#72638E">Current Streak</text>
-    <text x="28" y="54" font-family="'Segoe UI', Inter, sans-serif" font-size="22" font-weight="700" fill="#423850">1d</text>
+  <g transform="translate(400, 74)">
+    <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">CURRENT STREAK</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">2d</text>
   </g>
-  <g transform="translate(28, 160)">
-    <rect x="0" y="0" width="182" height="68" rx="14" fill="#FFFFFF" stroke="#E5DCFA" stroke-width="1.2"/>
-    <rect x="14" y="16" width="4" height="36" rx="2" fill="#B9AAFA"/>
-    <text x="28" y="31" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="500" fill="#72638E">Longest Streak</text>
-    <text x="28" y="54" font-family="'Segoe UI', Inter, sans-serif" font-size="22" font-weight="700" fill="#423850">7d</text>
+  <g transform="translate(32, 142)">
+    <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">LONGEST STREAK</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">7d</text>
   </g>
-  <g transform="translate(224, 160)">
-    <rect x="0" y="0" width="182" height="68" rx="14" fill="#FFFFFF" stroke="#E5DCFA" stroke-width="1.2"/>
-    <rect x="14" y="16" width="4" height="36" rx="2" fill="#76EACD"/>
-    <text x="28" y="31" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="500" fill="#72638E">Public Repos</text>
-    <text x="28" y="54" font-family="'Segoe UI', Inter, sans-serif" font-size="22" font-weight="700" fill="#423850">25</text>
+  <g transform="translate(216, 142)">
+    <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">PUBLIC REPOS</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">25</text>
   </g>
-  <g transform="translate(420, 160)">
-    <rect x="0" y="0" width="182" height="68" rx="14" fill="#FFFFFF" stroke="#E5DCFA" stroke-width="1.2"/>
-    <rect x="14" y="16" width="4" height="36" rx="2" fill="#F0B9D5"/>
-    <text x="28" y="31" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="500" fill="#72638E">Stars Received</text>
-    <text x="28" y="54" font-family="'Segoe UI', Inter, sans-serif" font-size="22" font-weight="700" fill="#423850">0</text>
+  <g transform="translate(400, 142)">
+    <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#746E78">STARS</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#39363E">0</text>
   </g>
 
-  <!-- Right: Top Languages Panel -->
-  <rect x="622" y="78" width="270" height="150" rx="14" fill="#FFFFFF" stroke="#E5DCFA" stroke-width="1.2"/>
-  <text x="640" y="96" font-family="'Segoe UI', Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#72638E">TOP PUBLIC LANGUAGES</text>
-  <g transform="translate(640, 104)">
-    <circle cx="6" cy="-4" r="4.5" fill="#B9AAFA"/>
-    <text x="18" y="0" font-family="'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#423850">Python</text>
-    <text x="250" y="0" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" fill="#72638E">60.0%</text>
-    <rect x="0" y="7" width="250" height="6" rx="3" fill="#EFEAF9"/>
-    <rect x="0" y="7" width="144.0" height="6" rx="3" fill="#B9AAFA"/>
+  <!-- Vertical Hairline Divider -->
+  <line x1="588" y1="68" x2="588" y2="194" stroke="#E7E2DC" stroke-width="1"/>
+
+  <!-- Right: Top Languages -->
+  <text x="616" y="68" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#746E78">PRIMARY LANGUAGES</text>
+  <g transform="translate(616, 86)">
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">Python</text>
+    <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">60.0%</text>
+    <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
+    <rect x="0" y="6" width="136.8" height="4" rx="2" fill="#B29AA5"/>
   </g>
-  <g transform="translate(640, 132)">
-    <circle cx="6" cy="-4" r="4.5" fill="#76EACD"/>
-    <text x="18" y="0" font-family="'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#423850">HTML</text>
-    <text x="250" y="0" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" fill="#72638E">10.0%</text>
-    <rect x="0" y="7" width="250" height="6" rx="3" fill="#EFEAF9"/>
-    <rect x="0" y="7" width="24.0" height="6" rx="3" fill="#76EACD"/>
+  <g transform="translate(616, 110)">
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">C#</text>
+    <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
+    <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
+    <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#8FA899"/>
   </g>
-  <g transform="translate(640, 160)">
-    <circle cx="6" cy="-4" r="4.5" fill="#F0B9D5"/>
-    <text x="18" y="0" font-family="'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#423850">TypeScript</text>
-    <text x="250" y="0" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" fill="#72638E">10.0%</text>
-    <rect x="0" y="7" width="250" height="6" rx="3" fill="#EFEAF9"/>
-    <rect x="0" y="7" width="24.0" height="6" rx="3" fill="#F0B9D5"/>
+  <g transform="translate(616, 134)">
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">JavaScript</text>
+    <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
+    <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
+    <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#A89BB9"/>
   </g>
-  <g transform="translate(640, 188)">
-    <circle cx="6" cy="-4" r="4.5" fill="#9AD0F5"/>
-    <text x="18" y="0" font-family="'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#423850">C#</text>
-    <text x="250" y="0" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" fill="#72638E">10.0%</text>
-    <rect x="0" y="7" width="250" height="6" rx="3" fill="#EFEAF9"/>
-    <rect x="0" y="7" width="24.0" height="6" rx="3" fill="#9AD0F5"/>
+  <g transform="translate(616, 158)">
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">TypeScript</text>
+    <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
+    <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
+    <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#9EA3B0"/>
   </g>
-  <g transform="translate(640, 216)">
-    <circle cx="6" cy="-4" r="4.5" fill="#F6D6A8"/>
-    <text x="18" y="0" font-family="'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#423850">JavaScript</text>
-    <text x="250" y="0" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11.5" fill="#72638E">10.0%</text>
-    <rect x="0" y="7" width="250" height="6" rx="3" fill="#EFEAF9"/>
-    <rect x="0" y="7" width="24.0" height="6" rx="3" fill="#F6D6A8"/>
+  <g transform="translate(616, 182)">
+    <text x="0" y="0" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#39363E">HTML</text>
+    <text x="228" y="0" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#746E78">10.0%</text>
+    <rect x="0" y="6" width="228" height="4" rx="2" fill="#EFECE6"/>
+    <rect x="0" y="6" width="22.8" height="4" rx="2" fill="#C5B4A3"/>
   </g>
 
   <!-- Footer Scope Note -->
-  <text x="28" y="256" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="#72638E">Scope: Public repos &amp; contribution calendar (last 365d) · Primary language share across non-fork public repositories · Private repository details are never exposed.</text>
+  <text x="32" y="218" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">Public repos &amp; contribution calendar (last 365d) (daily counts estimated from activity levels) · Primary language share across non-fork public repositories</text>
 </svg>

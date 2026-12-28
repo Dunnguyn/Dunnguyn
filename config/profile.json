@@ -1,4 +1,6 @@
 {
+  "version": "2.0",
+  "concept": "Quiet Elegance x Clinical Intelligence",
   "profile": {
     "full_name": "Nguyễn Thị Thùy Dung",
     "english_name": "Katy Nguyễn",
@@ -8,20 +10,27 @@
     "status": "Final-year student",
     "primary_direction": "IT Business Analyst",
     "long_term_direction": "Forward Deployed Engineer in AI Healthcare",
-    "tagline_primary": "Bridging Business, Technology & Healthcare.",
-    "tagline_secondary": "Turning curiosity into meaningful technology.",
-    "closing_line": "Building with intention, one small commit at a time."
+    "tagline_primary": "Business · Technology · Healthcare",
+    "tagline_secondary": "Turning complex problems into thoughtful digital solutions.",
+    "closing_line": "Creating with curiosity. Building with purpose."
   },
   "design_tokens": {
-    "lavender_primary": "#B9AAFA",
-    "mint_secondary": "#76EACD",
-    "soft_rose": "#F0B9D5",
-    "midnight": "#171C32",
-    "pearl": "#F8FAFC",
-    "soft_lavender_bg": "#F5F0FF",
-    "soft_mint_bg": "#E6F8F2",
-    "primary_text": "#423850",
-    "secondary_text": "#72638E"
+    "light": {
+      "ivory_bg": "#FAF8F5",
+      "lavender_mist": "#DDD7E7",
+      "soft_sage": "#C6D5CC",
+      "dusty_rose": "#B29AA5",
+      "charcoal": "#39363E",
+      "secondary_text": "#746E78"
+    },
+    "dark": {
+      "midnight": "#17191F",
+      "graphite": "#242730",
+      "muted_lilac": "#C4B6D6",
+      "soft_sage": "#A8C3B2",
+      "pearl": "#F1EFEB",
+      "secondary_text": "#B8B5BF"
+    }
   },
   "verified_public_repos": [
     "K5-L3A-Day01-NguyenThiThuyDung-2A202603552-LLMFoundation",

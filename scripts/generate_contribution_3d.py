@@ -1,4 +1,4 @@
-"""Generate Katy's Contribution Garden — 3D Isometric Contribution Calendar SVGs."""
+"""Generate Quiet Elegance (V2.0) 3D Isometric Contribution Calendar SVGs."""
 
 from __future__ import annotations
 
@@ -7,48 +7,43 @@ from typing import Any
 
 THEMES = {
     "light": {
-        "bg": "#F8FAFC",
-        "border": "#E5DCFA",
-        "title": "#423850",
-        "muted": "#72638E",
-        "base": "#F1ECFA",
+        "bg": "#FAF8F5",
+        "border": "#E7E2DC",
+        "title": "#39363E",
+        "muted": "#746E78",
         "levels": {
-            0: ("#EFEAF9", "#E2DAF4", "#D6CBEF"),  # top, left, right
-            1: ("#D6CCFC", "#C2B4FA", "#AFA0F5"),
-            2: ("#B9AAFA", "#A391F5", "#8F7CEB"),
-            3: ("#76EACD", "#5CD9BA", "#48C4A6"),
-            4: ("#F0B9D5", "#E49EC2", "#D485AE"),
+            0: ("#EFECE6", "#E5E0D8", "#DBD5CC"),
+            1: ("#DDD7E7", "#CFC7DD", "#C2B8D3"),
+            2: ("#C6D5CC", "#B4C7BC", "#A2B9AC"),
+            3: ("#B29AA5", "#A28894", "#927683"),
+            4: ("#5C5663", "#4A4550", "#39363E"),
         },
     },
     "dark": {
-        "bg": "#171C32",
-        "border": "#343D66",
-        "title": "#F8FAFC",
-        "muted": "#B3A9D1",
-        "base": "#1E2440",
+        "bg": "#17191F",
+        "border": "#2C303C",
+        "title": "#F1EFEB",
+        "muted": "#B8B5BF",
         "levels": {
-            0: ("#252C4D", "#1E2440", "#191E36"),
-            1: ("#564B8A", "#463C73", "#393061"),
-            2: ("#8C7AE6", "#7462CC", "#5E4EB3"),
-            3: ("#76EACD", "#54CFAF", "#3DB395"),
-            4: ("#F0B9D5", "#D996B8", "#C2799E"),
+            0: ("#242730", "#1E2129", "#181A22"),
+            1: ("#443F52", "#383445", "#2D2938"),
+            2: ("#6F8779", "#5E7568", "#4F6458"),
+            3: ("#A8C3B2", "#91AE9C", "#7C9987"),
+            4: ("#C4B6D6", "#AE9EC4", "#9887B0"),
         },
     },
 }
 
-LEVEL_HEIGHTS = {0: 4, 1: 12, 2: 22, 3: 34, 4: 48}
+LEVEL_HEIGHTS = {0: 3, 1: 10, 2: 19, 3: 30, 4: 42}
 
 
 def _iso_prism(cx: float, cy: float, dx: float, dy: float, h: float, colors: tuple[str, str, str]) -> str:
-    """Return an SVG group for a single 3D isometric prism."""
     top_c, left_c, right_c = colors
-    # Top face (shifted up by h)
     t_top = (cx, cy - h - dy)
     t_right = (cx + dx, cy - h)
     t_bottom = (cx, cy - h + dy)
     t_left = (cx - dx, cy - h)
 
-    # Bottom vertices
     b_right = (cx + dx, cy)
     b_bottom = (cx, cy + dy)
     b_left = (cx - dx, cy)
@@ -65,52 +60,47 @@ def _iso_prism(cx: float, cy: float, dx: float, dy: float, h: float, colors: tup
 
 
 def render_3d_calendar_svg(data: dict[str, Any], mode: str = "light") -> str:
-    """Render Katy's Contribution Garden 3D isometric SVG from real contribution weeks."""
+    """Render a refined, compact 3D isometric contribution calendar SVG."""
     t = THEMES[mode]
     weeks = data.get("weeks", [])
-    # Display up to the most recent 26 weeks (half-year) for crisp isometric readability
     recent_weeks = weeks[-26:] if len(weeks) > 26 else weeks
     total_contribs = int(data.get("total_contributions", 0))
     fetched_at = escape(str(data.get("fetched_at", "")))
 
-    dx = 12.0
-    dy = 6.5
-    origin_x = 188.0
-    origin_y = 148.0
+    dx = 11.4
+    dy = 6.2
+    origin_x = 186.0
+    origin_y = 132.0
 
     prisms: list[str] = []
     for w_idx, week in enumerate(recent_weeks):
         for d_idx, day in enumerate(week[:7]):
             lvl = max(0, min(4, int(day.get("level", 0))))
             h = LEVEL_HEIGHTS[lvl]
-            # Isometric projection: weeks go down-right, days go down-left
-            cx = origin_x + (w_idx - d_idx) * (dx + 1.4) + 120.0
-            cy = origin_y + (w_idx + d_idx) * (dy + 0.8) - 42.0
+            cx = origin_x + (w_idx - d_idx) * (dx + 1.3) + 114.0
+            cy = origin_y + (w_idx + d_idx) * (dy + 0.7) - 38.0
             prisms.append("  " + _iso_prism(cx, cy, dx * 0.88, dy * 0.88, h, t["levels"][lvl]))
 
     legend_items = []
     for lvl in range(5):
-        lx = 690 + lvl * 28
+        lx = 674 + lvl * 24
         color = t["levels"][lvl][0]
-        legend_items.append(f'  <rect x="{lx}" y="30" width="18" height="12" rx="4" fill="{color}"/>')
+        legend_items.append(f'  <rect x="{lx}" y="27" width="14" height="10" rx="2" fill="{color}"/>')
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="garden-title-{mode}">
-  <title id="garden-title-{mode}">Katy's Contribution Garden — 3D Isometric Contribution Calendar</title>
-  <rect x="1" y="1" width="918" height="338" rx="20" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" role="img" aria-labelledby="garden-v2-title-{mode}">
+  <title id="garden-v2-title-{mode}">3D Contribution Calendar — {total_contribs:,} contributions in the last 365 days</title>
+  <rect x="0.75" y="0.75" width="878.5" height="308.5" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="28" y="40" font-family="'Segoe UI', Inter, sans-serif" font-size="19" font-weight="700" fill="{t["title"]}">Katy's Contribution Garden</text>
-  <text x="28" y="60" font-family="'Segoe UI', Inter, sans-serif" font-size="12" fill="{t["muted"]}">3D isometric view of recent daily GitHub contributions ({total_contribs:,} total in the last 365 days)</text>
-
-  <!-- Legend -->
-  <text x="680" y="40" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="{t["muted"]}">Less</text>
+  <text x="32" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="400" fill="{t["title"]}">3D Contribution Calendar</text>
+  <text x="664" y="36" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="{t["muted"]}">Less</text>
 {chr(10).join(legend_items)}
-  <text x="842" y="40" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="{t["muted"]}">More</text>
+  <text x="802" y="36" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="{t["muted"]}">More</text>
 
   <!-- Isometric Voxels -->
 {chr(10).join(prisms)}
 
   <!-- Footer -->
-  <text x="28" y="320" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="{t["muted"]}">Generated from real GitHub contribution data · Updated {fetched_at}</text>
+  <text x="32" y="292" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="{t["muted"]}">{total_contribs:,} contributions in the last 365 days · Updated {fetched_at}</text>
 </svg>
 """

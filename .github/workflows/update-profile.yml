@@ -43,8 +43,8 @@ jobs:
         with:
           github_user_name: Dunnguyn
           outputs: |
-            assets/generated/snake-light.svg?palette=github-light&color_snake=%23B9AAFA&color_dots=%23EFEAF9,%23D6CCFC,%23B9AAFA,%2376EACD,%23F0B9D5
-            assets/generated/snake-dark.svg?palette=github-dark&color_snake=%2376EACD&color_dots=%23252C4D,%23564B8A,%238C7AE6,%2376EACD,%23F0B9D5
+            assets/generated/snake-light.svg?palette=github-light&color_snake=%23B29AA5&color_dots=%23EFECE6,%23DDD7E7,%23C6D5CC,%23B29AA5,%2339363E
+            assets/generated/snake-dark.svg?palette=github-dark&color_snake=%23C4B6D6&color_dots=%23242730,%233E3A4D,%236C6282,%23A8C3B2,%23C4B6D6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

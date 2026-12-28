@@ -1,46 +1,41 @@
-"""Generate pastel Light & Dark Mode GitHub Stats Dashboard SVGs."""
+"""Generate Quiet Elegance (V2.0) Light & Dark Mode GitHub Stats SVGs."""
 
 from __future__ import annotations
 
 from html import escape
 from typing import Any
 
-LANG_COLORS = [
-    "#B9AAFA",  # Lavender Primary
-    "#76EACD",  # Mint Secondary
-    "#F0B9D5",  # Soft Rose
-    "#9AD0F5",  # Soft Sky
-    "#F6D6A8",  # Soft Peach
-]
+LANG_COLORS_LIGHT = ["#B29AA5", "#8FA899", "#A89BB9", "#9EA3B0", "#C5B4A3"]
+LANG_COLORS_DARK = ["#C4B6D6", "#A8C3B2", "#B29AA5", "#8E96A8", "#C8B8A6"]
 
 THEMES = {
     "light": {
-        "bg": "#F8FAFC",
-        "card_bg": "#FFFFFF",
-        "card_alt": "#F5F0FF",
-        "border": "#E5DCFA",
-        "title": "#423850",
-        "muted": "#72638E",
-        "bar_bg": "#EFEAF9",
-        "pill_bg": "#E6F8F2",
-        "pill_text": "#2A6B5D",
+        "bg": "#FAF8F5",
+        "surface": "#FFFFFF",
+        "border": "#E7E2DC",
+        "rule": "#E7E2DC",
+        "title": "#39363E",
+        "muted": "#746E78",
+        "bar_bg": "#EFECE6",
+        "accent": "#B29AA5",
+        "langs": LANG_COLORS_LIGHT,
     },
     "dark": {
-        "bg": "#171C32",
-        "card_bg": "#1E2440",
-        "card_alt": "#242B4D",
-        "border": "#343D66",
-        "title": "#F8FAFC",
-        "muted": "#B3A9D1",
-        "bar_bg": "#2B3359",
-        "pill_bg": "#1B3A3B",
-        "pill_text": "#76EACD",
+        "bg": "#17191F",
+        "surface": "#1E2129",
+        "border": "#2C303C",
+        "rule": "#2C303C",
+        "title": "#F1EFEB",
+        "muted": "#B8B5BF",
+        "bar_bg": "#242730",
+        "accent": "#C4B6D6",
+        "langs": LANG_COLORS_DARK,
     },
 }
 
 
 def render_stats_svg(data: dict[str, Any], mode: str = "light") -> str:
-    """Render the GitHub Stats Dashboard SVG for the given theme mode."""
+    """Render a compact, editorial GitHub Stats SVG for the given theme mode."""
     t = THEMES[mode]
     username = escape(str(data.get("username", "Dunnguyn")))
     total_contribs = int(data.get("total_contributions", 0))
@@ -54,71 +49,69 @@ def render_stats_svg(data: dict[str, Any], mode: str = "light") -> str:
     fetched_at = escape(str(data.get("fetched_at", "")))
 
     metrics = [
-        ("Total Contributions", f"{total_contribs:,}", "#B9AAFA"),
-        ("Active Days", f"{active_days:,}", "#76EACD"),
-        ("Current Streak", f"{current_streak}d", "#F0B9D5"),
-        ("Longest Streak", f"{longest_streak}d", "#B9AAFA"),
-        ("Public Repos", f"{public_repos:,}", "#76EACD"),
-        ("Stars Received", f"{total_stars:,}", "#F0B9D5"),
+        ("Contributions (365d)", f"{total_contribs:,}"),
+        ("Active Days", f"{active_days:,}"),
+        ("Current Streak", f"{current_streak}d"),
+        ("Longest Streak", f"{longest_streak}d"),
+        ("Public Repos", f"{public_repos:,}"),
+        ("Stars", f"{total_stars:,}"),
     ]
 
-    metric_cards = []
-    for idx, (label, val, accent) in enumerate(metrics):
+    metric_cells = []
+    for idx, (label, val) in enumerate(metrics):
         col = idx % 3
         row = idx // 3
-        x = 28 + col * 196
-        y = 78 + row * 82
-        metric_cards.append(
+        x = 32 + col * 184
+        y = 74 + row * 68
+        metric_cells.append(
             f'  <g transform="translate({x}, {y})">\n'
-            f'    <rect x="0" y="0" width="182" height="68" rx="14" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>\n'
-            f'    <rect x="14" y="16" width="4" height="36" rx="2" fill="{accent}"/>\n'
-            f'    <text x="28" y="31" font-family="\'Segoe UI\', Inter, sans-serif" font-size="11.5" font-weight="500" fill="{t["muted"]}">{escape(label)}</text>\n'
-            f'    <text x="28" y="54" font-family="\'Segoe UI\', Inter, sans-serif" font-size="22" font-weight="700" fill="{t["title"]}">{escape(val)}</text>\n'
+            f'    <text x="0" y="14" font-family="\'Segoe UI\', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="{t["muted"]}">{escape(label.upper())}</text>\n'
+            f'    <text x="0" y="42" font-family="Georgia, \'Times New Roman\', serif" font-size="24" font-weight="400" fill="{t["title"]}">{escape(val)}</text>\n'
             f'  </g>'
         )
 
     lang_rows = []
-    bar_width = 240
+    bar_width = 228
     for idx, lang in enumerate(langs):
-        y = 104 + idx * 28
-        color = LANG_COLORS[idx % len(LANG_COLORS)]
+        y = 86 + idx * 24
+        color = t["langs"][idx % len(t["langs"])]
         pct = float(lang.get("percent", 0.0))
-        fill_w = max(4, round((pct / 100.0) * bar_width, 1))
+        fill_w = max(3, round((pct / 100.0) * bar_width, 1))
         name = escape(str(lang.get("name", "Other")))
         lang_rows.append(
-            f'  <g transform="translate(640, {y})">\n'
-            f'    <circle cx="6" cy="-4" r="4.5" fill="{color}"/>\n'
-            f'    <text x="18" y="0" font-family="\'Segoe UI\', Inter, sans-serif" font-size="12" font-weight="600" fill="{t["title"]}">{name}</text>\n'
-            f'    <text x="{bar_width + 10}" y="0" text-anchor="end" font-family="\'Segoe UI\', Inter, sans-serif" font-size="11.5" fill="{t["muted"]}">{pct:.1f}%</text>\n'
-            f'    <rect x="0" y="7" width="{bar_width + 10}" height="6" rx="3" fill="{t["bar_bg"]}"/>\n'
-            f'    <rect x="0" y="7" width="{fill_w}" height="6" rx="3" fill="{color}"/>\n'
+            f'  <g transform="translate(616, {y})">\n'
+            f'    <text x="0" y="0" font-family="\'Segoe UI\', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="{t["title"]}">{name}</text>\n'
+            f'    <text x="{bar_width}" y="0" text-anchor="end" font-family="\'Segoe UI\', -apple-system, sans-serif" font-size="11" fill="{t["muted"]}">{pct:.1f}%</text>\n'
+            f'    <rect x="0" y="6" width="{bar_width}" height="4" rx="2" fill="{t["bar_bg"]}"/>\n'
+            f'    <rect x="0" y="6" width="{fill_w}" height="4" rx="2" fill="{color}"/>\n'
             f'  </g>'
         )
 
     if not lang_rows:
         lang_rows.append(
-            f'  <text x="640" y="128" font-family="\'Segoe UI\', Inter, sans-serif" font-size="12.5" fill="{t["muted"]}">No public language data yet</text>'
+            f'  <text x="616" y="106" font-family="\'Segoe UI\', -apple-system, sans-serif" font-size="12" fill="{t["muted"]}">No public language data yet</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 278" width="920" height="278" role="img" aria-labelledby="stats-title-{mode}">
-  <title id="stats-title-{mode}">GitHub Activity Overview for {username}</title>
-  <rect x="1" y="1" width="918" height="276" rx="20" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 236" width="880" height="236" role="img" aria-labelledby="stats-v2-title-{mode}">
+  <title id="stats-v2-title-{mode}">GitHub Activity Summary for {username}</title>
+  <rect x="0.75" y="0.75" width="878.5" height="234.5" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="28" y="42" font-family="'Segoe UI', Inter, sans-serif" font-size="19" font-weight="700" fill="{t["title"]}">GitHub Activity Overview</text>
-  <rect x="268" y="24" width="114" height="24" rx="12" fill="{t["pill_bg"]}"/>
-  <text x="325" y="40" text-anchor="middle" font-family="'Segoe UI', Inter, sans-serif" font-size="11" font-weight="600" fill="{t["pill_text"]}">@{username}</text>
-  <text x="892" y="40" text-anchor="end" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="{t["muted"]}">Updated {fetched_at}</text>
+  <text x="32" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" fill="{t["title"]}">Activity Overview</text>
+  <text x="848" y="37" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="{t["muted"]}">@{username} · Updated {fetched_at}</text>
+  <line x1="32" y1="52" x2="848" y2="52" stroke="{t["rule"]}" stroke-width="1"/>
 
-  <!-- Left: 6 Metric Cards -->
-{chr(10).join(metric_cards)}
+  <!-- Left: 6 Compact Metrics -->
+{chr(10).join(metric_cells)}
 
-  <!-- Right: Top Languages Panel -->
-  <rect x="622" y="78" width="270" height="150" rx="14" fill="{t["card_bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
-  <text x="640" y="96" font-family="'Segoe UI', Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="{t["muted"]}">TOP PUBLIC LANGUAGES</text>
+  <!-- Vertical Hairline Divider -->
+  <line x1="588" y1="68" x2="588" y2="194" stroke="{t["rule"]}" stroke-width="1"/>
+
+  <!-- Right: Top Languages -->
+  <text x="616" y="68" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="{t["muted"]}">PRIMARY LANGUAGES</text>
 {chr(10).join(lang_rows)}
 
   <!-- Footer Scope Note -->
-  <text x="28" y="256" font-family="'Segoe UI', Inter, sans-serif" font-size="11" fill="{t["muted"]}">Scope: {scope_note} · Private repository details are never exposed.</text>
+  <text x="32" y="218" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="{t["muted"]}">{scope_note}</text>
 </svg>
 """

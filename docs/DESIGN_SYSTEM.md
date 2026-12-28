@@ -1,31 +1,33 @@
-# Design System — Soft Tech Girl: Healing Intelligence
+# Design System — V2.0: Quiet Elegance × Clinical Intelligence
 
 ## 1. Visual Concept
 
-The profile identity blends **soft pastel technology** with **human-centered AI and digital healthcare**:
-clean hierarchy, organic orbital lines, gentle sparkle motifs, and an original white tech bunny mascot (**Mochi**).
+An understated, editorial personal portfolio balancing Scandinavian/Japanese minimalism with contemporary healthcare technology branding. High-contrast serif + sans-serif typography, hairline geometry, generous whitespace, and a muted palette replace decorative clutter.
 
 ## 2. Color Tokens
 
-| Token | HEX | Usage |
+### Light Mode
+| Token | HEX | Role |
 |---|---|---|
-| Lavender Primary | `#B9AAFA` | Primary accents, borders, level-2 contributions |
-| Mint Secondary | `#76EACD` | Healthcare pulse motifs, secondary accents, level-3 contributions |
-| Soft Rose | `#F0B9D5` | Warm highlights, mascot blush, level-4 contributions |
-| Midnight | `#171C32` | Dark mode canvas |
-| Pearl | `#F8FAFC` | Light mode surface & dark mode primary text |
-| Soft Lavender Background | `#F5F0FF` | Light mode subtle panels |
-| Soft Mint Background | `#E6F8F2` | Light mode accent pills & coding mascot backdrop |
-| Primary Text | `#423850` | Light mode headings & body text |
-| Secondary Text | `#72638E` | Light mode metadata & captions |
+| Ivory Background | `#FAF8F5` | Primary surface |
+| Lavender Mist | `#DDD7E7` | Subtle orbital lines & level-1 activity |
+| Soft Sage | `#C6D5CC` | Secondary accent & level-2 activity |
+| Dusty Rose | `#B29AA5` | Refined warm accent & level-3 activity |
+| Charcoal | `#39363E` | Primary typography & level-4 activity |
+| Secondary Text | `#746E78` | Supporting metadata & captions |
 
-## 3. Dark Mode Compatibility
+### Dark Mode
+| Token | HEX | Role |
+|---|---|---|
+| Midnight | `#17191F` | Primary canvas |
+| Graphite | `#242730` | Subtle surface & level-0 activity |
+| Muted Lilac | `#C4B6D6` | Primary accent & level-4 activity |
+| Soft Sage | `#A8C3B2` | Secondary accent & level-3 activity |
+| Pearl | `#F1EFEB` | Primary typography |
+| Secondary Text | `#B8B5BF` | Supporting metadata & captions |
 
-Every visual section uses GitHub's native `<picture>` + `<source media="(prefers-color-scheme: dark)">` pattern so Light and Dark mode assets switch automatically without custom CSS or JavaScript.
+## 3. Typography & Mascot
 
-## 4. Mascot Suite (Mochi)
-
-- `assets/mascots/mochi.svg`: Main studio mascot with mint headset and healthcare cross emblem.
-- `assets/mascots/mochi-coding.svg`: Coding variant with lavender laptop.
-- `assets/mascots/mochi-researching.svg`: Research variant with round glasses and clinical notes.
-- `assets/mascots/mochi-mini.svg`: Compact footer mark.
+- **Hero Display**: `Georgia, 'Times New Roman', 'Noto Serif', serif` (reliable Vietnamese diacritic support on GitHub without remote font requests).
+- **Supporting Copy**: `'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif`.
+- **Mochi Emblem**: Minimalist monochrome line-art rabbit (`mochi-emblem-light.svg` / `mochi-emblem-dark.svg`) reserved discreetly for the footer. Original V1.1 mascot SVGs remain archived in `assets/mascots/`.
