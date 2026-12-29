@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" width="880" height="310" role="img" aria-labelledby="garden-v2-title-light">
-  <title id="garden-v2-title-light">3D Contribution Calendar — 318 contributions in the last 365 days</title>
+  <title id="garden-v2-title-light">3D Contribution Calendar — 320 contributions in the last 365 days</title>
   <rect x="0.75" y="0.75" width="878.5" height="308.5" rx="10" fill="#FAF8F5" stroke="#E7E2DC" stroke-width="1.5"/>
 
   <!-- Header -->
@@ -193,7 +193,8 @@
   <polygon points="510.9,262.0 520.2,266.9 520.2,269.9 510.9,265.0" fill="#E5E0D8"/><polygon points="520.2,266.9 529.5,262.0 529.5,265.0 520.2,269.9" fill="#DBD5CC"/><polygon points="520.2,257.1 529.5,262.0 520.2,266.9 510.9,262.0" fill="#EFECE6"/>
   <polygon points="594.2,223.5 603.5,228.4 603.5,238.4 594.2,233.5" fill="#CFC7DD"/><polygon points="603.5,228.4 612.8,223.5 612.8,233.5 603.5,238.4" fill="#C2B8D3"/><polygon points="603.5,218.6 612.8,223.5 603.5,228.4 594.2,223.5" fill="#DDD7E7"/>
   <polygon points="582.3,220.8 591.6,225.7 591.6,244.7 582.3,239.8" fill="#B4C7BC"/><polygon points="591.6,225.7 600.9,220.8 600.9,239.8 591.6,244.7" fill="#A2B9AC"/><polygon points="591.6,215.9 600.9,220.8 591.6,225.7 582.3,220.8" fill="#C6D5CC"/>
+  <polygon points="570.4,236.1 579.7,241.0 579.7,251.0 570.4,246.1" fill="#CFC7DD"/><polygon points="579.7,241.0 589.0,236.1 589.0,246.1 579.7,251.0" fill="#C2B8D3"/><polygon points="579.7,231.2 589.0,236.1 579.7,241.0 570.4,236.1" fill="#DDD7E7"/>
 
   <!-- Footer -->
-  <text x="32" y="292" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">318 contributions in the last 365 days · Updated 2026-12-28 12:05 UTC</text>
+  <text x="32" y="292" font-family="'Segoe UI', -apple-system, sans-serif" font-size="10.5" fill="#746E78">320 contributions in the last 365 days · Updated 2026-12-29 05:13 UTC</text>
 </svg>
