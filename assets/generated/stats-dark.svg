@@ -4,7 +4,7 @@
 
   <!-- Header -->
   <text x="32" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="400" fill="#F1EFEB">Activity Overview</text>
-  <text x="848" y="37" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#B8B5BF">@Dunnguyn · Updated 2026-12-30 04:02 UTC</text>
+  <text x="848" y="37" text-anchor="end" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" fill="#B8B5BF">@Dunnguyn · Updated 2026-12-31 04:13 UTC</text>
   <line x1="32" y1="52" x2="848" y2="52" stroke="#2C303C" stroke-width="1"/>
 
   <!-- Left: 6 Compact Metrics -->
@@ -18,7 +18,7 @@
   </g>
   <g transform="translate(400, 74)">
     <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#B8B5BF">CURRENT STREAK</text>
-    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#F1EFEB">3d</text>
+    <text x="0" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="400" fill="#F1EFEB">0d</text>
   </g>
   <g transform="translate(32, 142)">
     <text x="0" y="14" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="500" letter-spacing="0.4" fill="#B8B5BF">LONGEST STREAK</text>
